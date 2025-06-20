@@ -1,0 +1,117 @@
+header{
+    color: var(--baseColor);
+    max-width: 1400px;
+    margin-inline: auto;
+  }
+  
+  .category{
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    cursor: pointer;
+    }
+  
+  .category img{
+    vertical-align: middle;
+  }
+  
+  header{
+    padding-block: 30px;
+  }
+  
+  ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  header ul{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    row-gap: 1rem;
+    column-gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .MonSemiBold{
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+  }
+  
+  .aftersearch{
+    position: relative;
+  }
+  
+  .aftersearch::before{
+    content: '';
+    display: block;
+    background: url('../images/Search.svg') center center no-repeat;
+    background-size: cover;
+    width: 25px;
+    height: 25px;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .searchBar{
+    flex-basis: 443px;
+  }
+  
+  .searchBar input{
+    width: 100%;
+    height: 48px;
+    border: 2px solid #CCCCCC;
+    border-radius: 8px;
+    padding-left: 10px;
+  }
+  
+  .searchBar input:focus{
+    border:none;
+    color: green;
+  }
+
+  .header_buttons{
+    flex-shrink: 0;
+  }
+
+  .header_buttons button{
+    height: 48px;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    transition-duration: .2s;
+  }
+  
+  .header_buttons button:first-child{
+    width: 111px;
+    font-weight: 600;
+    font-style: normal;
+    color: var(--baseColor);
+    background-color: transparent;
+    border-radius: 8px;
+    &:hover{
+        background-color: #2576f7;
+        border-color: #2576f7;
+        color: white;
+    }
+  }
+  
+  .header_buttons button:last-child{
+    width: 129px;
+    background-color: #F72585;
+    border-color: #F72585;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    font-style: normal;
+    margin-left: 10px;
+    &:hover{
+        background-color: #2576f7;
+        border-color: #2576f7;
+    }
+  }

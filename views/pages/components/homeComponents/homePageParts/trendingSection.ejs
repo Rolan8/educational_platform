@@ -1,0 +1,49 @@
+<section class="trendingCourses maxWidth">
+    <h2 class="treCo_h2">
+       <a href="#">Trending Courses</a> 
+    </h2>
+
+    <ul class="treCo_ul">
+        <li class="treCoLi treChosen"><div>All</div></li>
+        <li class="treCoLi"><div>Business</div></li>
+        <li class="treCoLi"><div>Art & Design</div></li>
+        <li class="treCoLi"><div>Development</div></li>
+        <li class="treCoLi"><div>Marketing</div></li>
+    </ul>
+
+    <%- include('../../cardsSection.ejs')%>
+
+    <!-- <div class="treCo_cards">
+
+        <% courses.reverse().forEach((item)=>{ %>
+            <a href="/course/<%=item.id%>" class="treCo_unit" style="display: block;">
+                <div class="treCo_unit_img">
+                    <img src=<%= item.image %> alt="Изображение не найдено">
+                    <div class="treCo_unit_absolute">
+                        <%= item.preTitle %>
+                    </div>
+                </div>
+                <h3 class="treCo_unit_h3">
+                    <%= item.title %>
+                </h3>
+                <div class="treCo_unit_red">
+                    <%= item.team %>
+                </div>
+                <div class="treCo_unit_stars">
+                    <% for(let i =0; i < item.starCount;i++){%>
+                        <img src="images/star.svg" alt="sadsad">
+                    <%}%>
+                    <span>(<%= item.feedbackCount %>)</span>
+                </div>
+    
+                <div class="treCo_unit_price">
+                    <%= item.price %>р.
+                </div>
+            </a>
+       <% })%>
+    </div> -->
+
+    <button class="treCo_unit_button">
+        More Courses
+    </button>
+</section>

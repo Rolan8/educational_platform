@@ -1,0 +1,57 @@
+.blogPrevH2{
+    margin-bottom: 3rem;
+}
+
+.blogPrevImg{
+    img{
+        max-width: 100%;
+        border-radius: 8px;
+    }
+}
+
+.blogPrevSubInfo{
+    color: #808080;
+    span:last-child{
+        margin-left: 20px;
+    }
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.blogPrevInfo{
+    color: var(--baseColor);
+    font-size: 24px;
+    font-family: "Rubik",sans-serif;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.blogPrevP{
+    color: #808080;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.blogPrevA{
+    color: #F72585;
+    font-family: "Montserrat";
+    font-weight: 600;
+    transition-duration: .2s;
+    &:hover{
+            text-shadow: 0 0 10px #F72585;
+    }
+}
+
+.blogPrevFlex{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    row-gap: 1rem;
+}
+
+.blogPrevUnit{
+    flex-basis: 400px;
+    flex-shrink: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+}

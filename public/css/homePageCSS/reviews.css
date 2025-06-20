@@ -1,0 +1,75 @@
+.reviews{
+    padding: 4.5rem 0;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+}
+
+.revFlex{
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 0rem 3.5rem;
+    box-sizing: border-box;
+    transition-duration: 1s;
+    /* max-width: 88%;
+    margin: 0 auto; */
+}
+
+.revImg{
+    min-width: 377px;
+    /* height: 100%; */
+    min-height: 338px;
+    /* flex-shrink: 0; */
+    img{
+        width: 100%;
+        height: 338px;
+        object-fit: cover;
+    }
+}
+
+.revTextP{
+    font-family: "Rubik";
+    font-size: 32px;
+    color: var(--baseColor);
+    line-height: 48px;
+    margin: 0;
+}
+
+.revTextBlack{
+    font-family: "Rubik";
+    font-weight: 500;
+    font-size: 24px;
+    color: var(--baseColor);
+    margin-top: 2rem;
+    margin-bottom: .7rem;
+
+}
+
+.revTextLittle{
+    color: #808080;
+    font-size: 14px;
+}
+
+.revArrowFlex{
+    position: absolute;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 93%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.revArrowFlex{
+    div{
+        padding: 1rem 1rem;
+        cursor: pointer;
+        img{
+            width: 13px;
+        }
+    }
+}

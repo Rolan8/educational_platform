@@ -1,0 +1,15 @@
+.partFlex{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.5rem;
+    column-gap: 2rem;
+}
+
+.partH2{
+    text-align: center;
+    font-size: 3.1rem;
+    color: var(--baseColor);
+    margin-top: 0;
+    margin-bottom: 3rem;
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+</head>
+
+<style>
+    .CRUDWithCourses{
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: greenyellow;
+        display: flex;
+        justify-content: center;
+    }
+
+    .CRUDWithCourses form{
+        width: 100%;
+    }
+
+    .posBlock:not(:last-child){
+        margin-bottom: 20px;
+        >div{
+            margin-top: 5px;
+            input,select{
+                width: 100%;
+                box-sizing: border-box;
+                height: 30px;
+            }
+        }
+    }
+
+    .submitButton{
+        width: 100%;
+        box-sizing: border-box;
+        height: 40px;
+        
+    }
+
+</style>
+
+<body>
+    <!-- <% courses.forEach((item)=>{ %>
+        <%= item.id%>
+    <% })%> -->
+    <!-- id="CRUDWithCourses" class="CRUDWithCourses" -->
+    <section id="CRUDWithCourses" class="CRUDWithCourses">
+        <form action="/submitTrending" method="post" id="CRUDWithCoursesForm" enctype="multipart/form-data">
+            
+            <div class="posBlock">
+                <label for="image">Выберите изображение</label>
+                <div>
+                    <input type="file" name="image" id="image" accept="image/png, image/gif, image/jpeg" required>
+                </div>
+            </div>
+            
+            <div class="posBlock">
+                <label for="preTitle">Введите короткий заголовок</label>
+                <div>
+                    <input type="text" name="preTitle" id="preTitle" required>
+                </div>
+                
+            </div>
+
+            <div class="posBlock">
+                <label for="title">Введите заголовок</label>
+                <div>
+                     <input type="text" name="title" id="title" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="team">Кто разработал курс</label>
+                <div>
+                <input type="text" name="team" id="team" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="starCount">Рейтинг курса</label>
+                <div>
+                    <select name="starCount" id="starCount">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="feedbackCount" >Количество отзывов</label>
+                <div>
+                <input type="number" name="feedbackCount" id="feedbackCount">
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="price">Цена курса</label>
+                <div>
+                <input type="number" name="price" id="price" required>
+                </div>
+            </div>
+            
+
+            <button type="submit" class="submitButton">Send</button>
+        </form>
+    </section>
+<hr>
+    <section id="CRUDWithCourses" class="CRUDWithCourses">
+        <form action="/deleteTrending" method="post" enctype="multipart/form-data">
+            <div class="posBlock">
+                <label for="starCount">Удалить курс</label>
+                <div>
+                    <select name="deleteCourse" id="starCount">
+                        <% courses.forEach((course)=>{ %>
+
+                            <option value=<%= course.id %> > <%= course.title %></option>
+
+                        <%})%>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="submitButton">Send</button>
+        </form>
+    </section>
+    
+</body>
+<!-- <script>
+    document.getElementById('CRUDWithCoursesForm').addEventListener('submit');
+</script> -->
+</html>

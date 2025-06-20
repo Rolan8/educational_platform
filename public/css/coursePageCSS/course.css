@@ -1,0 +1,504 @@
+.greyArea{
+    background-color: grey;
+    padding-bottom: 5rem;
+    padding-inline: 10px;
+}
+
+header{
+    background-color: transparent;
+    color: white;
+}
+
+header *{
+    color: white;
+}
+
+.path{
+    color: #E5E5E5;
+    margin: 2rem 0 4rem 0;
+    line-height: 2;
+    img{
+        vertical-align: text-bottom;
+        margin-inline: .5rem;
+    }
+}
+
+.grAreaWhiteSpan{
+    color: white;
+    white-space: nowrap;
+}
+
+.maxWidth2{
+    max-width: 1234px;
+    margin: 0 auto;
+  }
+
+h1{
+    font-family: "Rubik", sans-serif;
+    color: white;
+    font-weight: 700;
+    font-size: 3rem;
+    max-width: 700px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+
+.grAreaRating{
+    margin:2.2rem 0;
+    color: white;
+    line-height: 1.35;
+    span{
+        margin-right: .7rem;
+        vertical-align: -webkit-baseline-middle;
+    }
+
+    .stars{
+        img{
+            width: 22px;
+        }
+    }
+
+    *{
+        white-space: nowrap;
+    }
+}
+
+.grRating{
+    font-family: "Rubik", "Montserrat", sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.grReviews, .grStudentsCount{
+    font-size: 14px;
+}
+
+.grMentor{
+    img{
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 50%;
+        vertical-align: middle;
+    }
+    span{
+        /* font-family: "Rubik"; */
+        font-weight: 600;
+        font-size: 24px;
+        color: white;
+        letter-spacing: .6px;
+        vertical-align: middle;
+        margin-left: 1rem;
+    }
+}
+
+.grButtons{
+    margin-top: 2.3rem;
+    transform: translateX(-20px);
+    
+    button{
+        border-radius: 8px;
+        border: none;
+        font-size: 16px;
+        letter-spacing: .5px;
+        height: 56px;
+        transition-duration: .2s;
+    }
+    span{
+        vertical-align: middle;
+    }
+    img{
+        vertical-align: middle;
+        margin-left: .3rem;
+    }
+    .grButton1{
+        background-color: #F72585;
+        color: white;
+        width: 226px;
+        &:hover{
+            background-color: #2576f7;
+            color: #FFF5F9;
+        }
+        
+    }
+    .grButton2{
+        background-color: #FFF5F9;
+        color: #F72585;
+        width: 146px;
+        margin-left: 1rem;
+        &:hover{
+            background-color: #2576f7;
+            color: #FFF5F9;
+        }
+    }
+}
+
+
+.courseInfoFlex{
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 5rem;
+    column-gap: 3rem;
+    margin-inline: 10px;
+}
+
+
+.courseMainInfo{
+    flex: 1.9;
+}
+
+.courseBue{
+    flex: 1;
+}
+
+.courseH2{
+    margin-top: 5.5rem;
+    margin-bottom: 2.4rem;
+    color: #1C3554;
+    font-size: 2rem;
+}
+
+.courseMt{
+        margin-top: 1rem;
+    }
+
+.whatYouLearn{
+    p{  
+        font-size: 1rem;
+        color: #808080;
+        line-height: 1.6;
+        letter-spacing: .3px;
+    }
+}
+
+.objectivesFlex{
+    background-color: #FFF5F9;
+    border-radius: 8px;
+    padding: 3rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 2.9rem 2rem;
+    flex-wrap: wrap;
+    .objFlexUnit{
+        flex-basis: 300px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        span{
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: .3px;
+            line-height: 1.6;
+            color: var(--baseColor);
+        }
+        img{
+            margin-top: 4px;
+        }
+    }
+}
+
+
+.requirements{
+    flex-direction: column;
+    .objFlexUnit{
+        flex-basis: unset;
+    }
+}
+
+
+.moduleCourses{
+    margin-top: 5.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.flexCourseTitle{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.4rem;
+}
+
+.moduleH2{
+    font-family: "Rubik", sans-serif;
+    color: #1C3554;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.moduleInfo{
+    color: #1C3554;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.moStUnMainBar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFF5F9;
+    border: 1px solid #FFF5F9;
+    padding: 2rem 3rem 2rem 3rem;
+    cursor: pointer;
+    .moStUnArrow{
+        /* cursor: pointer;
+        box-sizing: border-box;
+        padding: 10px; */
+        img{
+            vertical-align: middle;
+        }
+    }
+
+}
+
+.moStUnTopic{
+    color: #1C3554;
+    font-weight: 800;
+}
+
+.moStUnMainStages{
+    padding: 0 3rem;
+    border: 1px solid #E5E5E5;
+    /* transition: 1s all; */
+    /* display: none; */
+    /* height: 0px; */
+    /* visibility: hidden;  */
+    /* padding: 0; */
+}
+
+.moStUnMainStageUnit{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    &:first-child{
+        padding-top: 3rem;
+    }
+
+    &:last-child{
+        padding-bottom: 3rem;
+    }
+
+    &:not(:last-child){
+        margin-bottom: 2rem;
+    }
+    .moStUnMainStageName{
+        word-spacing: 4px;
+        span{
+            letter-spacing: .3px;
+            font-weight: 600;
+            color: #1C3554;
+            font-size: 16px;
+        }
+    };
+
+    .moStUnMainStageTime{
+        color: #808080;
+        font-weight: 600;
+    }
+
+    *{
+        vertical-align: middle;
+    }
+}
+
+.showMoreModules{
+    width: 100%;
+    height: 80px;
+    border-radius: 8px;
+    background-color: #F72585;
+    color: #fff;
+    border: none;
+    margin-top: 3rem;
+    font-size: 1rem;
+    letter-spacing: .4px;
+    transition-duration: .2s;
+    &:hover{
+        background-color: #2576f7;
+    }
+}
+
+
+/* .mentor{
+    margin-bottom: 2.5rem;
+} */
+
+.mentorFlex{
+    display: flex;
+    gap: 2rem;
+}
+
+
+.mentorP{
+    font-size: 1rem;
+        color: #808080;
+        line-height: 1.6;
+        letter-spacing: .3px;
+        margin-top: 1.2rem;
+        margin-bottom: 2.5rem;
+}
+
+.seniorP{
+    color: #808080;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    letter-spacing: .2px;
+}
+
+.grAreaRatingMod{
+    margin-block: 0;
+}
+
+.mentDiscripH2{
+    font-family: "Rubik","Montserrat", sans-serif;;
+    font-weight: 700;
+    color: var(--baseColor);
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    margin-top: 10px;
+}
+
+.mentorStat{
+    display: flex;
+    gap:2rem
+}
+
+.blueCircle{
+    display: inline-block;
+    vertical-align: middle;
+    background-color: #4586D6;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+}
+
+.mentorStatInfo{
+    vertical-align: middle;
+    color: #808080;
+    font-weight: 600;
+}
+
+.mentorPhoto{
+    max-width: 300px;
+    img{
+        width: max(100%,200px);
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.moreCourses{
+    margin-bottom: 5rem;
+}
+
+.addToCart,.buyNow{
+    margin-top: 0;
+}
+
+.buyNow{
+    height: 70px;
+    background: transparent;
+    border: 2px solid #F72585;
+    color: #F72585;
+    &:hover{
+        /* background-color: #F72585; */
+        color: #fff;
+    }
+}
+
+.addToCart{
+    margin-bottom: 1.2rem;
+    height: 70px;
+}
+
+.courseBue {
+    border: 1px solid #CCCCCC;
+    border-radius: 8px 8px 0 0;
+    min-width: 310px;
+    margin-bottom: 5.5rem;
+}
+
+.cBueIntro{
+    font-size: 0;
+    border-radius: 8px 8px 0 0;
+    height: 300px;
+    video{
+        width: 100%;
+        height: 100%;
+        border-radius: 8px 8px 0 0;
+    }
+}
+
+
+.courseBuePadd{
+    padding: 0 1.5rem 2rem 1.5rem;
+    h2{ 
+        font-family: 'Rubik';
+        font-size: 2rem;
+        border-bottom: 1px solid var(--baseColor);
+        padding-bottom: 1.1rem;
+        color: var(--baseColor);
+    }
+}
+
+.materialsInfoTitle{
+    font-family: 'Rubik';
+    display: flex;
+    justify-content: space-between;
+    font-size: 24px;
+    .matGeneralInfo{
+        flex: 2;
+        font-family: 'Rubik';
+        color: var(--baseColor);
+        font-weight: 500;
+    }
+    .matDiscount{
+        flex: 1;
+        font-size: 1rem;
+        position: relative;
+        border-radius: 8px;
+        background-color: #EF233C;
+        font-family: "Rubik";
+        font-weight: 700;
+        color: #fff;
+        div{
+            width: 100%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            text-align: center;
+        }
+        
+    }
+}
+
+
+.materialsInfo{
+    margin-top: 2rem;
+    margin-bottom: 2.1rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.materialsInfoUnit{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    span{
+        vertical-align: middle;
+        font-family: "Rubik";
+        color: #1C3554;
+        font-weight: 500;
+    }
+}
+
+.roundBlue{
+    background-color: #4586D6;
+    border-radius: 50%;
+    padding: 3px;
+    img{
+        vertical-align: middle;
+    }
+}

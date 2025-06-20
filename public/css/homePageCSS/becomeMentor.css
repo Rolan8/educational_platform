@@ -1,0 +1,52 @@
+.becMentorButton{
+    display: block;
+    background-color: #F72585;
+    padding: 1.3rem 2.8rem;
+    border-radius: 8px;
+    border: none;
+    font-family: "Monserat SemiBold";
+    color: white;
+    font-size: 1rem;
+    letter-spacing: .5px;
+    transition-duration: .2s;
+    font-weight: bold;
+    margin-top: 2.5rem;
+    &:hover{
+        background-color: #2576f7;
+    }
+}
+
+.becomeMentor{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap:1.5rem
+}
+
+.becMentorText{
+    color: #808080;
+    flex-basis: 47.5%;
+    p{
+       line-height: 1.7;
+    }
+    .becMentor_mb{
+        margin-bottom: 1.3rem;
+    }
+}
+
+
+.becMentorImage{
+    flex-basis: max(47.5%,500px);
+    height: 608px;
+    img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+}
+
+.becMentorH2{
+    margin-bottom: 1.9rem;
+}
