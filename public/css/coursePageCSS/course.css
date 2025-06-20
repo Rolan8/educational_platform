@@ -377,10 +377,11 @@ h1{
     vertical-align: middle;
     color: #808080;
     font-weight: 600;
+    margin-left: 3px;
 }
 
 .mentorPhoto{
-    max-width: 300px;
+    /* max-width: 300px; */
     img{
         width: max(100%,200px);
         height: 100%;
@@ -415,8 +416,8 @@ h1{
 .courseBue {
     border: 1px solid #CCCCCC;
     border-radius: 8px 8px 0 0;
-    min-width: 310px;
-    margin-bottom: 5.5rem;
+    /* min-width: 310px; */
+    margin-bottom: 3rem;
 }
 
 .cBueIntro{

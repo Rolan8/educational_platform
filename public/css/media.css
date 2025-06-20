@@ -72,16 +72,60 @@
 
     .mentorFlex{
         flex-direction: column;
+        row-gap: .8rem;
     }
 
-    .courseH2{
+    /* .courseH2{
         
-    }
+    } */
 }
 
 @media(width < 620px){
+
+    .footSubMright{
+        display: block;
+        margin-bottom: 1rem;
+    }
+
+    .footSubUnit1{
+        flex:1
+    }
+
+    footer{
+        padding: 3rem 1rem;
+        
+    }
+
+    .footMain{
+        margin-bottom: 3rem;
+        gap:1.5rem
+    }
+
+    .footMainUnit {
+        h2{
+            margin: 0;
+        }
+
+        ul{
+            margin-top: 1.1rem;
+        }
+    }
+
+    .footMainUnitPrior {
+        img {
+            margin-bottom: .4rem;
+        }
+        p{
+            margin: 0;
+        }
+    }
+
     .path{
         margin: 0 0 1.2rem 0;
+    }
+
+    .moreCourses{
+        margin-bottom: 2.5rem;
     }
 
     .grAreaRating{
@@ -218,7 +262,41 @@
 
     .showMoreModules{
         height: 60px;
-        margin-top: 1.5rem;
+        /* margin-top: 1rem; */
+    }
+
+    .mentDiscripH2 {
+        font-size: 1.4rem;
+        margin-top: 0;
+        margin: 0;
+    }
+
+    .seniorP {
+        font-size: .9rem;
+        margin-block: .8rem;
+    }
+
+    .grAreaRatingMod{
+        margin-block: .8rem;
+    }
+
+    .grAreaRating {
+        span {
+            font-size: 1rem;
+        }
+    }
+    
+    .mentorP{
+        margin-block: .8rem;
+        font-size: 12px;
+    }
+
+    .mentorStat{
+        gap:1rem
+    }
+
+    .mentorStatInfo{
+        font-size: 12px;
     }
 }
 
@@ -254,6 +332,27 @@
         span {
             font-size: 15px;
 
+        }
+    }
+
+    .treCo_unit{
+        padding: 0;
+    }
+
+    .grAreaWhiteSpan {
+        white-space: wrap;
+        line-height: .5;
+    }
+
+    header ul{
+        row-gap: .8rem;
+    }
+
+    .header_buttons button{
+        display: block;
+        margin: 0 auto;
+        &:last-child{
+            margin-top: .5rem;
         }
     }
 }

@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin</title>
+    <script
+    src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+    crossorigin="anonymous"></script>
 </head>
 
 <style>
@@ -11,7 +15,8 @@
         max-width: 800px;
         margin: 0 auto;
         padding: 20px;
-        background-color: greenyellow;
+        background-color: black;
+        color: white;
         display: flex;
         justify-content: center;
     }
@@ -21,7 +26,7 @@
     }
 
     .posBlock:not(:last-child){
-        margin-bottom: 20px;
+        margin-bottom: 25px;
         >div{
             margin-top: 5px;
             input,select{
@@ -39,6 +44,65 @@
         
     }
 
+    .textareaDisc1{
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .addSkill{
+        color: white;
+        width: 100%;
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        background-color: grey;
+        cursor: pointer;
+        &:hover{
+            background-color: lightgray;
+            font-weight: bold;
+            color: black;
+        }
+    }
+
+    h2{
+        text-align: center;
+        margin:2rem 0 .8rem 0;
+    }
+
+    .moduleTitle{
+        line-height: 1.8;
+    }
+
+    .addModule{
+        width: 100%;
+    }
+
+    .flexModule{
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        >div{
+            flex:1
+        }
+    }
+
+    .addSkill{
+        margin-top: 5px;
+    }
+
+    .flexModuleTitle{
+        margin-bottom: 3px;
+    }
+
+    .moduleName{
+        font-weight: bold;
+        margin-bottom: 5px;
+        font-size: 1.2rem;
+    }
+
+    .hiddenBlock{
+        display: none;
+    }
 </style>
 
 <body>
@@ -50,7 +114,7 @@
         <form action="/submitTrending" method="post" id="CRUDWithCoursesForm" enctype="multipart/form-data">
             
             <div class="posBlock">
-                <label for="image">Выберите изображение</label>
+                <label for="image">Изображение курса</label>
                 <div>
                     <input type="file" name="image" id="image" accept="image/png, image/gif, image/jpeg" required>
                 </div>
@@ -72,13 +136,35 @@
             </div>
 
             <div class="posBlock">
-                <label for="team">Кто разработал курс</label>
+                <label for="team">Автор курса</label>
                 <div>
                 <input type="text" name="team" id="team" required>
                 </div>
             </div>
 
             <div class="posBlock">
+                <label for="team">Специализация автора курса</label>
+                <div>
+                <input type="text" name="team" id="team" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="discriptionAuthor">Описание автора курса</label>
+                <div>
+                <textarea class="textareaDisc1" type="text" name="discriptionAuthor" id="discriptionAuthor" rows="10" required>
+                    </textarea>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="authorPfoto">Фотография автора курса</label>
+                <div>
+                <input type="file" name="authorPfoto" id="authorPfoto" required>
+                </div>
+            </div>
+
+            <!-- <div class="posBlock">
                 <label for="starCount">Рейтинг курса</label>
                 <div>
                     <select name="starCount" id="starCount">
@@ -96,7 +182,7 @@
                 <div>
                 <input type="number" name="feedbackCount" id="feedbackCount">
                 </div>
-            </div>
+            </div> -->
 
             <div class="posBlock">
                 <label for="price">Цена курса</label>
@@ -104,9 +190,73 @@
                 <input type="number" name="price" id="price" required>
                 </div>
             </div>
+
+            <div class="posBlock">
+                <label for="discription">Описание курса</label>
+                <div>
+                <textarea class="textareaDisc1" type="text" name="discription" id="discription" rows="10" required>
+                    </textarea>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="skills">Чему вы научите</label>
+                <div>
+                    <input class="skillInput" placeholder="Навык 1" type="text" name="skill1" id="skill1" required>
+                </div>
+                <div class="addSkill" id="addSkill">
+                    Добавить навык
+                </div>
+                <div class="addSkill" id="removeSkill">
+                    Убрать навык
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="requirements">Что нужно для старта</label>
+                <div>
+                    <input class="startInput" placeholder="Введите требование" type="text" name="requirement1" id="requirement1" required>
+                </div>
+                <div class="addSkill" id="addReq">
+                    Добавить требование
+                </div>
+                <div class="addSkill" id="removeReq">
+                    Убрать требование
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="courseDuration">Продолжительность курса в часах</label>
+                <div>
+                <input type="number" name="courseDuration" id="courseDuration" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <h2>Модули курса</h2>
+
+                <div class="moduleWrapper">
+
+                    <div class="posBlock" id="moduleAdd">
+                        <div class="moduleTitle">
+                            Название модуля: 
+                        <input type="text" name="moduleName" id="moduleName" required>
+                        </div>
+                        <div class="addModule addSkill" id="addModule">
+                            Добавить модуль
+                        </div>
+                    </div>
+                    
+                    <div class="hiddenBlock">
+                    </div>
+
+
+                </div>
+                
+            </div>
             
 
-            <button type="submit" class="submitButton">Send</button>
+            <button type="submit" class="submitButton">Отправить на модерацию</button>
         </form>
     </section>
 <hr>
@@ -129,7 +279,109 @@
     </section>
     
 </body>
-<!-- <script>
-    document.getElementById('CRUDWithCoursesForm').addEventListener('submit');
-</script> -->
+<script>
+
+    let skillCounter = 1;
+
+    $('#addSkill').click(()=>{
+        skillCounter++
+       $(`<div>
+            <input placeholder="Навык ${skillCounter}" type="text" name="skill${skillCounter}"" id="skill${skillCounter}"" required>
+        </div>`).insertBefore('#addSkill')// $(this).append('<div>123</div>')
+    })
+
+    $('#removeSkill').click(()=>{
+        if(skillCounter>1){
+            $('#skill' + skillCounter).remove()
+            skillCounter--
+        }
+    })
+
+
+    let reqCounter = 1;
+
+    $('#addReq').click(()=>{
+        reqCounter++
+       $(`<div>
+            <input placeholder="Требование ${reqCounter}" type="text" name="requirement${reqCounter}"" id="requirement${reqCounter}"" required>
+        </div>`).insertBefore('#addReq')// $(this).append('<div>123</div>')
+    })
+
+    $('#removeReq').click(()=>{
+        if(reqCounter>1){
+            $('#requirement' + reqCounter).remove()
+            reqCounter--
+        }
+    })
+
+
+
+
+
+
+
+
+    let moduleCounter = 1;
+
+
+    $('#addModule').click(()=>{
+        if($('#moduleName').val().length === 0){
+            alert('Заполните название модуля')
+            return false
+        }
+        $('#moduleTitle1').text($('#moduleName').val()) 
+
+        // $('.hiddenBlock').show()
+
+        moduleCounter+=1
+
+        $(`<div class="posBlock">
+                        <div class="moduleName" id="moduleTitle${moduleCounter}">
+                            ${$('#moduleName').val()}
+                        </div>
+                        <div class="flexModule">
+                            <div>
+                                <div class="flexModuleTitle">
+                                    Название занятия
+                                </div>
+                                <input placeholder="Введение" type="text" name="${$('#moduleName').val()}Lesson${moduleCounter}" id="${$('#moduleName').val()}Lesson1" required="">
+                            </div>
+
+                            <div> 
+                                <div class="flexModuleTitle">Продолжительность занятия</div>
+                                <input type="number" placeholder="1.30" name="${$('#moduleName').val()}Lesson${moduleCounter}Time" id="${$('#moduleName').val()}Lesson${moduleCounter}Time" required="">
+                            </div>
+                        </div>
+                        <div class="addModule addSkill" id="addLesson${moduleCounter}">
+                            Добавить занятие
+                        </div>
+                    </div>`).insertBefore('.hiddenBlock')
+                    
+
+
+                    $(`#addLesson${moduleCounter}`).click(()=>{
+                        $(`<div class="flexModule">
+                            <div>
+                                <div class="flexModuleTitle">
+                                    Название занятия
+                                </div>
+                                <input placeholder="Введение" type="text" name="${$('#moduleName').val()}Lesson${moduleCounter}" id="${$('#moduleName').val()}Lesson${moduleCounter}" required="">
+                            </div>
+
+                            <div> 
+                                <div class="flexModuleTitle">Продолжительность занятия</div>
+                                <input type="number" placeholder="1.30" name="module1Lesson1Time" id="${$('#moduleName').val()}Lesson${moduleCounter}Time" required="">
+                            </div>
+                        </div>`).insertBefore(`#addLesson${moduleCounter}`)
+    })
+
+                    $('#moduleName').val('');
+
+    })
+
+
+
+    
+
+</script>
 </html>

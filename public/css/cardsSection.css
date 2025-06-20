@@ -10,7 +10,7 @@
 
   .treCo_unit{
     flex-basis: 295px;
-    flex-shrink: 0;
+    /* flex-shrink: 0; */
     padding: 15px;
     border-radius: 4px;
     box-sizing: border-box;

@@ -43,6 +43,8 @@ footer{
 .footSub{
     display: flex;
     justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
     a:hover{
         text-shadow: 0 0 10px #fff;
     }
