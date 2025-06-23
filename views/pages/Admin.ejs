@@ -322,9 +322,10 @@
 
 
     let moduleCounter = 1;
+    let lessonCounter = 0;
 
 
-    $('#addModule').click(()=>{
+    $('#addModule').click((event)=>{
         if($('#moduleName').val().length === 0){
             alert('Заполните название модуля')
             return false
@@ -335,49 +336,72 @@
 
         moduleCounter+=1
 
-        $(`<div class="posBlock">
-                        <div class="moduleName" id="moduleTitle${moduleCounter}">
-                            ${$('#moduleName').val()}
-                        </div>
-                        <div class="flexModule">
+        addModule(moduleCounter)
+                    
+
+
+                    $(`#addLesson${moduleCounter}`).click((event)=>{
+                        let unicNum = event.target.id.match(/\d+/g).join(''); 
+                        console.log(event.target)
+                        $(`<div class="flexModule" id="mod_${unicNum}:lid_${lessonCounter+=1}_flex">
                             <div>
                                 <div class="flexModuleTitle">
                                     Название занятия
                                 </div>
-                                <input placeholder="Введение" type="text" name="${$('#moduleName').val()}Lesson${moduleCounter}" id="${$('#moduleName').val()}Lesson1" required="">
+                                <input placeholder="Введение" type="text" required="" name="mod_${unicNum}:lid_${lessonCounter}">
                             </div>
 
                             <div> 
                                 <div class="flexModuleTitle">Продолжительность занятия</div>
-                                <input type="number" placeholder="1.30" name="${$('#moduleName').val()}Lesson${moduleCounter}Time" id="${$('#moduleName').val()}Lesson${moduleCounter}Time" required="">
+                                <input type="number" placeholder="1.30" name="mod_${unicNum}:lid_${lessonCounter}_dur">
+                            </div>
+                        </div>`).insertBefore(`#addLesson${unicNum}`)
+    })              
+
+        $(`#removeModule${moduleCounter}`).click((event)=>{
+            $(`#module${event.target.id.match(/\d+/g).join('')}`).remove()
+        })
+
+        $(`#removeLesson${moduleCounter}`).click((event)=>{ 
+            // $(`#module${event.target.id.match(/\d+/g).join('')}`)>$(".flexModule").remove()
+        })
+
+        $('#moduleName').val('');
+
+    })
+
+    //>$(".flexModule")
+
+
+    function addModule(moduleCounter){
+       $(`<div class="posBlock" id="module${moduleCounter}">
+                        <div class="moduleName">
+                            ${$('#moduleName').val()}
+                        </div>
+                        <div class="flexModule" id="mod_${moduleCounter}:lid_${lessonCounter+=1}_flex"}">
+                            <div>
+                                <div class="flexModuleTitle">
+                                    Название занятия
+                                </div>
+                                <input placeholder="Введение" name="mod_${moduleCounter-1}:lid_${lessonCounter}" type="text" required="">
+                            </div>
+
+                            <div> 
+                                <div class="flexModuleTitle">Продолжительность занятия</div>
+                                <input type="number" placeholder="1.30" name="mod_${moduleCounter-1}:lid_${lessonCounter}_dur" required="">
                             </div>
                         </div>
                         <div class="addModule addSkill" id="addLesson${moduleCounter}">
                             Добавить занятие
                         </div>
+                        <div class="addModule addSkill removeSkill" id="removeLesson${moduleCounter}">
+                            Удалить занятие
+                        </div>
+                        <div class="addModule addSkill removeModule" id="removeModule${moduleCounter}">
+                            Удалить модуль
+                        </div>
                     </div>`).insertBefore('.hiddenBlock')
-                    
-
-
-                    $(`#addLesson${moduleCounter}`).click(()=>{
-                        $(`<div class="flexModule">
-                            <div>
-                                <div class="flexModuleTitle">
-                                    Название занятия
-                                </div>
-                                <input placeholder="Введение" type="text" name="${$('#moduleName').val()}Lesson${moduleCounter}" id="${$('#moduleName').val()}Lesson${moduleCounter}" required="">
-                            </div>
-
-                            <div> 
-                                <div class="flexModuleTitle">Продолжительность занятия</div>
-                                <input type="number" placeholder="1.30" name="module1Lesson1Time" id="${$('#moduleName').val()}Lesson${moduleCounter}Time" required="">
-                            </div>
-                        </div>`).insertBefore(`#addLesson${moduleCounter}`)
-    })
-
-                    $('#moduleName').val('');
-
-    })
+    }
 
 
 
