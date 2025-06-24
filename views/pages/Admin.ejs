@@ -136,31 +136,31 @@
             </div>
 
             <div class="posBlock">
-                <label for="team">Автор курса</label>
+                <label for="author">Автор курса</label>
                 <div>
-                <input type="text" name="team" id="team" required>
+                <input type="text" name="author" id="author" required>
                 </div>
             </div>
 
             <div class="posBlock">
-                <label for="team">Специализация автора курса</label>
+                <label for="authorSpec">Специализация автора курса</label>
                 <div>
-                <input type="text" name="team" id="team" required>
+                <input type="text" name="authorSpec" id="authorSpec" required>
                 </div>
             </div>
 
             <div class="posBlock">
-                <label for="discriptionAuthor">Описание автора курса</label>
+                <label for="authorDisc">Описание автора курса</label>
                 <div>
-                <textarea class="textareaDisc1" type="text" name="discriptionAuthor" id="discriptionAuthor" rows="10" required>
+                <textarea class="textareaDisc1" type="text" name="authorDisc" id="authorDisc" rows="10" required>
                     </textarea>
                 </div>
             </div>
 
             <div class="posBlock">
-                <label for="authorPfoto">Фотография автора курса</label>
+                <label for="authorPhoto">Фотография автора курса</label>
                 <div>
-                <input type="file" name="authorPfoto" id="authorPfoto" required>
+                <input type="file" name="authorPhoto" id="authorPhoto" required>
                 </div>
             </div>
 
@@ -185,16 +185,23 @@
             </div> -->
 
             <div class="posBlock">
-                <label for="price">Цена курса</label>
+                <label for="coursePrice">Цена курса</label>
                 <div>
-                <input type="number" name="price" id="price" required>
+                <input type="number" name="coursePrice" id="coursePrice" required>
                 </div>
             </div>
 
             <div class="posBlock">
-                <label for="discription">Описание курса</label>
+                <label for="courseDuration">Продолжительность курса в часах</label>
                 <div>
-                <textarea class="textareaDisc1" type="text" name="discription" id="discription" rows="10" required>
+                <input type="number" name="courseDuration" id="courseDuration" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="courseDisc">Описание курса</label>
+                <div>
+                <textarea class="textareaDisc1" type="text" name="courseDisc" id="courseDisc" rows="10" required>
                     </textarea>
                 </div>
             </div>
@@ -202,7 +209,7 @@
             <div class="posBlock">
                 <label for="skills">Чему вы научите</label>
                 <div>
-                    <input class="skillInput" placeholder="Навык 1" type="text" name="skill1" id="skill1" required>
+                    <input class="skillInput" placeholder="Навык 1" type="text" name="skill1" id="skill1" name="whatULearn1" required>
                 </div>
                 <div class="addSkill" id="addSkill">
                     Добавить навык
@@ -215,20 +222,13 @@
             <div class="posBlock">
                 <label for="requirements">Что нужно для старта</label>
                 <div>
-                    <input class="startInput" placeholder="Введите требование" type="text" name="requirement1" id="requirement1" required>
+                    <input class="startInput" placeholder="Введите требование" type="text" name="requirement1" id="requirement1" name="needForStart1" required>
                 </div>
                 <div class="addSkill" id="addReq">
                     Добавить требование
                 </div>
                 <div class="addSkill" id="removeReq">
                     Убрать требование
-                </div>
-            </div>
-
-            <div class="posBlock">
-                <label for="courseDuration">Продолжительность курса в часах</label>
-                <div>
-                <input type="number" name="courseDuration" id="courseDuration" required>
                 </div>
             </div>
 
@@ -256,7 +256,7 @@
             </div>
             
 
-            <button type="submit" class="submitButton">Отправить на модерацию</button>
+            <button type="submit" id="sendingButton" class="submitButton">Отправить на модерацию</button>
         </form>
     </section>
 <hr>
@@ -286,7 +286,7 @@
     $('#addSkill').click(()=>{
         skillCounter++
        $(`<div>
-            <input placeholder="Навык ${skillCounter}" type="text" name="skill${skillCounter}"" id="skill${skillCounter}"" required>
+            <input class="skillInput" placeholder="Навык ${skillCounter}" type="text" name="skill${skillCounter}" id="skill${skillCounter}" name="whatULearn${skillCounter}" required>
         </div>`).insertBefore('#addSkill')// $(this).append('<div>123</div>')
     })
 
@@ -303,7 +303,7 @@
     $('#addReq').click(()=>{
         reqCounter++
        $(`<div>
-            <input placeholder="Требование ${reqCounter}" type="text" name="requirement${reqCounter}"" id="requirement${reqCounter}"" required>
+            <input class="startInput" placeholder="Требование ${reqCounter}" type="text" name="requirement${reqCounter}" id="requirement${reqCounter}" name = "needForStart${reqCounter}" required>
         </div>`).insertBefore('#addReq')// $(this).append('<div>123</div>')
     })
 
@@ -321,7 +321,7 @@
 
 
 
-    let moduleCounter = 1;
+    let moduleCounter = 0;
     let lessonCounter = 0;
 
 
@@ -330,9 +330,8 @@
             alert('Заполните название модуля')
             return false
         }
-        $('#moduleTitle1').text($('#moduleName').val()) 
 
-        // $('.hiddenBlock').show()
+        $('#moduleTitle1').text($('#moduleName').val()) 
 
         moduleCounter+=1
 
@@ -363,14 +362,15 @@
         })
 
         $(`#removeLesson${moduleCounter}`).click((event)=>{ 
-            // $(`#module${event.target.id.match(/\d+/g).join('')}`)>$(".flexModule").remove()
+
+            if($(`#removeLesson${moduleCounter}`).prev().prev().hasClass('flexModule')){
+                $(`#removeLesson${moduleCounter}`).prev().prev().remove()
+            }
         })
 
         $('#moduleName').val('');
 
     })
-
-    //>$(".flexModule")
 
 
     function addModule(moduleCounter){
@@ -383,12 +383,12 @@
                                 <div class="flexModuleTitle">
                                     Название занятия
                                 </div>
-                                <input placeholder="Введение" name="mod_${moduleCounter-1}:lid_${lessonCounter}" type="text" required="">
+                                <input placeholder="Введение" name="mod_${moduleCounter}:lid_${lessonCounter}" type="text" required="">
                             </div>
 
                             <div> 
                                 <div class="flexModuleTitle">Продолжительность занятия</div>
-                                <input type="number" placeholder="1.30" name="mod_${moduleCounter-1}:lid_${lessonCounter}_dur" required="">
+                                <input type="number" placeholder="1.30" name="mod_${moduleCounter}:lid_${lessonCounter}_dur" required="">
                             </div>
                         </div>
                         <div class="addModule addSkill" id="addLesson${moduleCounter}">
@@ -404,7 +404,58 @@
     }
 
 
+$('#sendingButton').click((event)=>{
+    event.preventDefault();
 
+    let data = {
+
+        whatULearn: {
+
+        },
+
+        needForStart:{
+
+        },
+
+        modules: {
+
+        }
+    }
+
+    alert(1)
+
+    $('input').each((id,element) => {
+        // console.log(element)
+        if(id<=7){
+            data[element.name] = element.value
+        }
+        
+    });
+
+    $('textarea').each((id,element)=>{
+        data[element.name] = element.value
+    })
+
+    $('.skillInput').each((id,element)=>{
+        data.whatULearn[element.name] = element.value
+    })
+
+    $('.startInput').each((id,element)=>{
+        data.needForStart[element.name] = element.value
+    })
+
+    $('.moduleName').each((id,element)=>{
+        data.modules[element.innerText] = {}
+    })
+
+    // for(let i = 0; i<$())
+
+    // $('.flexModule')>$('')
+
+    console.log(data)
+})
+
+//moduleWrapper
     
 
 </script>
