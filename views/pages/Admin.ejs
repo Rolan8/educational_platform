@@ -341,7 +341,6 @@
 
                     $(`#addLesson${moduleCounter}`).click((event)=>{
                         let unicNum = event.target.id.match(/\d+/g).join(''); 
-                        console.log(event.target)
                         $(`<div class="flexModule" id="mod_${unicNum}:lid_${lessonCounter+=1}_flex">
                             <div>
                                 <div class="flexModuleTitle">
@@ -374,7 +373,7 @@
 
 
     function addModule(moduleCounter){
-       $(`<div class="posBlock" id="module${moduleCounter}">
+       $(`<div class="posBlock moduleBlock" id="module${moduleCounter}">
                         <div class="moduleName">
                             ${$('#moduleName').val()}
                         </div>
@@ -408,14 +407,15 @@ $('#sendingButton').click((event)=>{
     event.preventDefault();
 
     let data = {
+        
 
-        whatULearn: {
+        whatULearn: [
 
-        },
+    ],
 
-        needForStart:{
+        needForStart:[
 
-        },
+    ],
 
         modules: {
 
@@ -423,6 +423,7 @@ $('#sendingButton').click((event)=>{
     }
 
     alert(1)
+
 
     $('input').each((id,element) => {
         // console.log(element)
@@ -437,22 +438,39 @@ $('#sendingButton').click((event)=>{
     })
 
     $('.skillInput').each((id,element)=>{
-        data.whatULearn[element.name] = element.value
+        data.whatULearn[id] = element.value
     })
 
     $('.startInput').each((id,element)=>{
-        data.needForStart[element.name] = element.value
+        data.needForStart[id] = element.value
     })
 
-    $('.moduleName').each((id,element)=>{
-        data.modules[element.innerText] = {}
+    $('.moduleName').each((id)=>{
+
+        data.modules[id+1] = []
+
+        let inputs = $('.moduleBlock')[id].getElementsByTagName('input')
+
+
+            for(let i =0; i<inputs.length; i++){
+                data.modules[id+1].push(inputs[i].value)
+            }
+
+
+        })
+ 
+
+    JSON.stringify(data.whatULearn)
+    JSON.stringify(data.needForStart)
+    JSON.stringify(data.modules)
+
+
+    fetch('/submitTrending',{
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
     })
-
-    // for(let i = 0; i<$())
-
-    // $('.flexModule')>$('')
-
-    console.log(data)
+    // console.log(data)
 })
 
 //moduleWrapper
