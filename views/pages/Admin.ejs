@@ -160,7 +160,7 @@
             <div class="posBlock">
                 <label for="authorPhoto">Фотография автора курса</label>
                 <div>
-                <input type="file" name="authorPhoto" id="authorPhoto" required>
+                <input type="file" name="authorPhoto" id="authorPhoto" accept="image/png, image/gif, image/jpeg" required>
                 </div>
             </div>
 
@@ -405,6 +405,7 @@
 
 $('#sendingButton').click((event)=>{
     event.preventDefault();
+    
 
     let data = {
         
@@ -417,18 +418,21 @@ $('#sendingButton').click((event)=>{
 
     ],
 
-        modules: {
+        modulesInfo: {
 
         }
     }
-
-    alert(1)
 
 
     $('input').each((id,element) => {
         // console.log(element)
         if(id<=7){
-            data[element.name] = element.value
+            if(element.type == "file"){
+                data[element.name] = element.files
+            }
+            else{
+                data[element.name] = element.value
+            }
         }
         
     });
@@ -447,30 +451,37 @@ $('#sendingButton').click((event)=>{
 
     $('.moduleName').each((id)=>{
 
-        data.modules[id+1] = []
+        data.modulesInfo[id+1] = []
 
         let inputs = $('.moduleBlock')[id].getElementsByTagName('input')
 
 
             for(let i =0; i<inputs.length; i++){
-                data.modules[id+1].push(inputs[i].value)
+                data.modulesInfo[id+1].push(inputs[i].value)
             }
 
 
         })
  
 
-    JSON.stringify(data.whatULearn)
-    JSON.stringify(data.needForStart)
-    JSON.stringify(data.modules)
+    // JSON.stringify(data.whatULearn)
+    // JSON.stringify(data.needForStart)
+    // JSON.stringify(data.modules)
 
+
+    // console.log(JSON.stringify(data))
+    console.log(data)
+    
+    JSON.stringify(data.needForStart)
+    JSON.stringify(data.whatULearn)
 
     fetch('/submitTrending',{
-        method: 'POST', 
+        method: 'POST',
+        enctype:"multipart/form-data", 
         headers: { 'Content-Type': 'application/json'},
         body: JSON.stringify(data)
     })
-    // console.log(data)
+   
 })
 
 //moduleWrapper
