@@ -125,8 +125,8 @@ h1{
     .grButton2{
         background-color: #FFF5F9;
         color: #F72585;
-        width: 146px;
         margin-left: 1rem;
+        padding-inline: .8rem;
         &:hover{
             background-color: #2576f7;
             color: #FFF5F9;

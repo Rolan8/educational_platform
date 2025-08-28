@@ -13,6 +13,14 @@ const CRUD = {
     },
     getOneCourse(param){
         return knex("trendCourses").where("preTitle", param)
+    },
+
+    getOneCourseWithId(param){
+        return knex("trendCourses").where("id", param)
+    },
+
+    getOneCourseWithDisc(param){
+        return knex("trendCourses").where("courseDisc", param)
     }
 }
 

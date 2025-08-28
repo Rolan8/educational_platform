@@ -410,13 +410,13 @@ $('#sendingButton').click((event)=>{
     let data = {
         
 
-        whatULearn: [
+        whatULearn: {
+            skills: []
+        },
 
-    ],
-
-        needForStart:[
-
-    ],
+        needForStart:{
+            skills: []
+        },
 
         modulesInfo: {
 
@@ -442,11 +442,11 @@ $('#sendingButton').click((event)=>{
     })
 
     $('.skillInput').each((id,element)=>{
-        data.whatULearn[id] = element.value
+        data.whatULearn.skills[id] = element.value
     })
 
     $('.startInput').each((id,element)=>{
-        data.needForStart[id] = element.value
+        data.needForStart.skills[id]  = element.value
     })
 
     $('.moduleName').each((id)=>{
@@ -464,16 +464,17 @@ $('#sendingButton').click((event)=>{
         })
  
 
-    // JSON.stringify(data.whatULearn)
-    // JSON.stringify(data.needForStart)
-    // JSON.stringify(data.modules)
-
-
-    // console.log(JSON.stringify(data))
     console.log(data)
+
+    console.log(typeof data)
     
-    JSON.stringify(data.needForStart)
-    JSON.stringify(data.whatULearn)
+    // JSON.stringify(data.needForStart)
+    // JSON.stringify(data.whatULearn)
+    // JSON.stringify(data.modules)
+    
+    // data.needForStart = String(data.needForStart);
+    // data.whatULearn = String(data.whatULearn);
+    // data.modules = toString(data.modules);
 
     fetch('/submitTrending',{
         method: 'POST',
@@ -481,6 +482,7 @@ $('#sendingButton').click((event)=>{
         headers: { 'Content-Type': 'application/json'},
         body: JSON.stringify(data)
     })
+
    
 })
 

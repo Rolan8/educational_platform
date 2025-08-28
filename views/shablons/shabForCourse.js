@@ -1,27 +1,13 @@
-// let shabPage = `
-// <% const DATA = {RECIEVEDDATA} %>
-// <!DOCTYPE html>
-// <html lang="en">
-// <head>
-//     <meta charset="UTF-8">
-//     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-//     <title>Document</title>
-// </head>
-// <body>
-//     Вот она инфа епта
-//     <%- DATA.preTitle %>
-// </body>
-// </html>
-// `
 
-function shabPage(body){
+function shabPage(body){   
     return (
-        `<!DOCTYPE html>
+       `
+       <!DOCTYPE html>
         <html lang="en">
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>${body.title}</title>
+            <title>Курс</title>
             <!-- <link rel="stylesheet" href="/css/header.css"> -->
             <link rel="stylesheet" href="/css/public.css">
             <link rel="stylesheet" href="/css/footer.css">
@@ -38,19 +24,19 @@ function shabPage(body){
         
         <body>
                 <section class="greyArea">
-                    <%- include('components/header.ejs')%>
-                    
+                    <%- include('../components/header.ejs')%>
+
                     <div class="maxWidth2">
                         <div class="path">
-                            <a href="/">Home</a> <img src="images/Arrow_right.svg" alt="">
-                            Programming Courses <img src="images/Arrow_right.svg" alt="">
-                            <span class="grAreaWhiteSpan">How to become an Expert Web Developer</span>
+                            <a href="/">Домашняя</a> <img src="images/Arrow_right.svg" alt="">
+                            Программирование <img src="images/Arrow_right.svg" alt="">
+                            <span class="grAreaWhiteSpan">${body.title}</span>
                         </div>
                     </div>
                     
                     <div class="maxWidth3">
                             <h1 class="courseH1">
-                                How to become an Expert Web Developer
+                            ${body.title}
                             </h1>
         
                             <div class="grAreaRating">
@@ -63,27 +49,27 @@ function shabPage(body){
                                 </span>
                                 <span class="grRating">
                                     4,7/5
-                                    <!-- <span>${body.starCount}</span> -->
+                                    <!-- <span>undefined</span> -->
                                 </span>
         
                                 <span class="grReviews">
-                                    (1023 Reviews)
-                                    <!-- <span>${body.feedbackCount}</span> -->
+                                    (1023 Обзоров)
+                                    <!-- <span>undefined</span> -->
                                 </span>
         
                                 <span class="grStudentsCount">
-                                    20327 Student
+                                    20327 Студентов
                                 </span>
                             </div>
         
                             <div class="grMentor">
                                 <img src="https://avatars.mds.yandex.net/i?id=76c8efab7d6adb48b33d5aefb7bf0c23_l-4907652-images-thumbs&n=13" alt="">
-                                <span>Pak Arif Satria Kecek ulalala</span>
+                                <span>${body.author}</span>
                             </div>
         
                             <div class="grButtons">
-                                <button class="grButton1"><span>Add To Wishlist</span> <img src="images/plus.svg" alt=""></button>
-                                <button class="grButton2"><span>Share</span> <img src="images/share.svg" alt=""></button> 
+                                <button class="grButton1"><span>В желаемое</span> <img src="images/plus.svg" alt=""></button>
+                                <button class="grButton2"><span>Поделиться</span> <img src="images/share.svg" alt=""></button> 
                             </div>
                     </div>
                 </section>
@@ -94,65 +80,48 @@ function shabPage(body){
         
                             <div class="whatYouLearn">
                                 <h2 class="courseH2 courseMt">
-                                    What you’ll learn from this course
+                                    Описание курса
                                 </h2>
         
                                 <p>
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Feugiat eu in orci, nunc amet libero. Nam scelerisque vestibulum bibendum a turpis. Ante feugiat lectus massa, odio amet. Auctor sit mattis non id proin elit placerat. Lectus morbi amet et aliquam magna mauris. Proin pulvinar fringilla nunc, tristique urna, massa, tincidunt. 
-                                </p>
-        
-                                <p>
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Feugiat eu in orci, nunc amet libero. Nam scelerisque vestibulum bibendum a turpis. Ante feugiat lectus massa, odio amet. Auctor sit mattis non id proin elit placerat. Lectus morbi amet et aliquam magna mauris. Proin pulvinar fringilla nunc, tristique urna, massa, tincidunt. 
-                                </p>
-        
-                                <p>
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Feugiat eu in orci, nunc amet libero. Nam scelerisque vestibulum bibendum a turpis. Ante feugiat lectus massa, odio amet. Auctor sit mattis non id proin elit placerat
+                                    ${body.courseDisc}
                                 </p>
                             </div>
         
                             <div class="objectivesFeatures">
                                 <h2 class="courseH2">
-                                    Objectives Features
+                                    Какие навыки вы получите
                                 </h2>
-        
-                                <div class="objectivesFlex">
-                                    <div class="objFlexUnit">
-                                        <img src="images/galka.svg" alt="">
-                                        <span>Build fully websites and web apps for your startup or business.</span>
-                                    </div>
-                                    <div class="objFlexUnit">
-                                        <img src="images/galka.svg" alt="">
-                                        <span>Craft a portfolio of websites to apply for junior developer jobs.</span>
-                                    </div>
-                                    <div class="objFlexUnit">
-                                        <img src="images/galka.svg" alt="">
-                                        <span>Build fully websites and web apps for your startup or business.</span>
-                                    </div>
-                                    <div class="objFlexUnit">
-                                        <img src="images/galka.svg" alt="">
-                                        <span>Craft a portfolio of websites to apply for junior developer jobs.</span>
-                                    </div>
+                                
+                                <div class="objectivesFlex">                               
+                                    
+                                    
+                                    <% let a = JSON.parse(course[0].whatULearn);%>
+                                                               
+                                    <% for(let i = 0; i< a.skills.length; i++){ %>
+                                        <div class="objFlexUnit">
+                                            <img src="images/galka.svg" alt="">
+                                            <span><%= JSON.stringify(a.skills[i]).replace(/"/g, '') %></span>
+                                        </div> 
+                                    <%} %>                           
                                 </div>
                             </div>
         
                             <div class="crsMnInfoReq">
                                 <h2 class="courseH2">
-                                    Requirement
+                                    Что нужно для начала обучения
                                 </h2>
-        
+ 
+                                
                                 <div class="objectivesFlex requirements">
-                                    <div class="objFlexUnit">
-                                        <img src="images/galka.svg" alt="">
-                                        <span>No programming experience needed - I'll teach you everything you need to know</span>
-                                    </div>
-                                    <div class="objFlexUnit">
-                                        <img src="images/galka.svg" alt="">
-                                        <span>A Mac or PC computer with access to the internet</span>
-                                    </div>
-                                    <div class="objFlexUnit">
-                                        <img src="images/galka.svg" alt="">
-                                        <span>No previous coding experience is needed</span>
-                                    </div>
+                                    <% a = JSON.parse(course[0].needForStart);%>
+                                                               
+                                    <% for(let i = 0; i< a.skills.length; i++){ %>
+                                        <div class="objFlexUnit">
+                                            <img src="images/galka.svg" alt="">
+                                            <span><%= JSON.stringify(a.skills[i]).replace(/"/g, '') %></span>
+                                        </div> 
+                                    <%} %>  
                                 </div>
                             </div>
         
@@ -160,13 +129,13 @@ function shabPage(body){
                             <div class="moduleCourses">
                                 <div class="flexCourseTitle">
                                     <h2 class="moduleH2">
-                                        Module Courses
+                                        Модули курса 
                                     </h2>
                                     <div class="moduleInfo">
-                                        24 Modules - 124 Lectures - 24 h 12m
+                                        Продолжительность курса <%= course[0].courseDuration%> часов
                                     </div>
                                 </div>
-        
+    
                                 <div class="moduleStages">
                                     <div class="moStUnit">
                                         <div class="moStUnMainBar">
@@ -265,14 +234,14 @@ function shabPage(body){
                                 </div>
         
                                 <button class="showMoreModules">
-                                    $ More Modules
+                                    Больше модулей
                                 </button>
                                 
                             </div>
         
                             <div class="mentor">
                                 <h2 class="courseH2">
-                                    Mentor
+                                    Ментор
                                 </h2>
         
                                 <div class="mentorFlex">
@@ -281,9 +250,9 @@ function shabPage(body){
                                     </div>
         
                                     <div class="mentorDiscription">
-                                        <h2 class="mentDiscripH2">Arif kecek</h2>
+                                        <h2 class="mentDiscripH2"><%= course[0].author %></h2>
                                         <p class="seniorP">
-                                            Senior developer expert instructor
+                                            <%= course[0].authorSpec %>
                                         </p>
                                         <div class="grAreaRating grAreaRatingMod">
                                             <span class="stars">
@@ -293,20 +262,18 @@ function shabPage(body){
                                                 <img src="images/star.svg" alt="">
                                                 <img src="images/star.svg" alt="">
                                             </span>
-                                            <span class="grRating" style="color: #1C3554;">
+                                            <!-- <span class="grRating" style="color: #1C3554;">
                                                 4,7/5
-                                                <!-- <span>${body.starCount}</span> -->
                                             </span>
                     
                                             <span class="grReviews" style="color: #808080;">
                                                 (1023 Reviews)
-                                                <!-- <span>${body.feedbackCount}</span> -->
-                                            </span>
+                                            </span> -->
                                         </div>
                                         <p class="mentorP">
-                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Feugiat eu in orci, nunc amet libero. Nam scelerisque vestibulum bibendum a turpis.
+                                            <%= course[0].authorDisc %>
                                         </p>
-                                        <div class="mentorStat">
+                                        <!-- <div class="mentorStat">
                                             <div>
                                                 <div class="blueCircle">
         
@@ -319,29 +286,31 @@ function shabPage(body){
         
                                                 </div>
                                                 <span class="mentorStatInfo">2583 Student</span>
-                                            </div>
+                                            </div> -->
                                         </div>
                                     </div>
-                                </div>
                             </div>
                             
                             <div class="feedBack">
                                 <h2 class="courseH2">
-                                    Feedback
+                                    Бесплатный вводный урок
                                 </h2>
                             </div>
         
                             <div class="feedBack">
                                 <h2 class="courseH2">
-                                    Reviews
+                                    Отзывы
                                 </h2>
                             </div>
         
                             <div class="moreCourses">
                                 <h2 class="courseH2">
-                                    More Courses From Имя
+                                    Больше курсов от <%= course[0].author %>
                                 </h2>
-                                <%- include('components/cardsSection.ejs')%>
+                                
+                                <% /* %>
+                                    <%- include('../components/cardsSection.ejs')%>
+                                <% */ %>
                             </div>
                             
                         </div>  
@@ -352,7 +321,7 @@ function shabPage(body){
                             </div>
                             <div class="courseBuePadd">
                                 <h2>
-                                    $32
+                                    <%= course[0].coursePrice %> руб.
                                 </h2>
         
                                 <div class="materialsInfoTitle">
@@ -377,25 +346,25 @@ function shabPage(body){
                                 </div>
         
                                 <button class="showMoreModules addToCart">
-                                    Add To Cart
+                                    Добавить в корзину
                                 </button>
         
                                 <button class="showMoreModules buyNow">
-                                    Buy Now
+                                    Купить сейчас
                                 </button>
                             </div>
                         </div>
                     </div>
                 </section>
                 
-               <!-- <h1 style="text-align: center;">${body.title}</h1>
-               <h2>${body.preTitle}</h2> 
-               <b>${body.team}</b>
-               <span>${body.starCount}</span>
-               <span>${body.feedbackCount}</span>
-               <span>${body.price}</span> -->
+               <!-- <h1 style="text-align: center;">1</h1>
+               <h2>Zagolovok 1</h2> 
+               <b>undefined</b>
+               <span>undefined</span>
+               <span>undefined</span>
+               <span>undefined</span> -->
         
-               <%- include('components/footer.ejs')%>
+               <%- include('../components/footer.ejs')%>
         </body>
         
         <script>
@@ -423,7 +392,8 @@ function shabPage(body){
             // })
         </script>
         </html>
-        `
+        
+       `
     )
 }
 

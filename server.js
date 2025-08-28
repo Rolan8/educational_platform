@@ -44,35 +44,43 @@ app.get('/admin', async (req,res)=>{
 })
 
 app.post('/submitTrending', async (req,res)=>{
-  console.log(req.files)
   // res.send(req.body)
   // return false
 
   // let body = await filter.filterImage(req.files,req.body)
+
+  // console.log(req.body.image)
   
-  req.body.image = "clientImages/" + req.body.image
-  req.body.image.mv("public/" + req.body.image)
+  // req.body.image = "clientImages/" + req.body.image
+
+  // req.body.image.mv("public/" + req.body.image)
 
   await db.addCourses(req.body);
-  const course = await db.getOneCourse(req.body.preTitle);
+
+  console.log(typeof req.body)
+  console.log(req.body)
+ 
+  
+  const course = await db.getOneCourseWithDisc(req.body.courseDisc);
   // const courseWithInfo = shablonCourse.replace('{RECIEVEDDATA}',JSON.stringify(req.body))
 
   let allData = shablonCourse(req.body)
 
-
+  console.log(course[0].id)
   fs.writeFile(`./views/pages/courses/course_${course[0].id}.ejs`, allData, function (err) {  
     if (err) throw err;  
     console.log('File is created successfully.');  
   });  
 
   res.redirect('/admin')
+  // res.redirect(`/course/${course[0].id}`)
 })
 
 app.get('/course/:id', async (req,res)=>{
-  const courses = await db.getCourses();
+  const course = await db.getOneCourseWithId(req.params.id);
   res.format({
     html: ()=>{
-      res.render(`pages/courses/course_${req.params.id}.ejs`)
+      res.render(`pages/courses/course_${req.params.id}.ejs`,{course:course})
       // res.render(`pages/Shab.ejs`,{courses:courses})
     }
   })

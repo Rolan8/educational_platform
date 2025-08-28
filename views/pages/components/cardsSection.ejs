@@ -5,14 +5,14 @@
             <div class="treCo_unit_img">
                 <img src=<%= '.././'+item.image %> alt="Изображение не найдено">
                 <div class="treCo_unit_absolute">
-                    <%= item.preTitle %>
+                    <%= item.preTitle %>1
                 </div>
             </div>
             <h3 class="treCo_unit_h3">
                 <%= item.title %>
             </h3>
             <div class="treCo_unit_red">
-                <%= item.team %>
+                <%= item.author %>
             </div>
             <div class="treCo_unit_stars">
                 <% for(let i =0; i < item.starCount;i++){%>
@@ -22,7 +22,7 @@
             </div>
 
             <div class="treCo_unit_price">
-                <%= item.price %>р.
+                <%= item.coursePrice %>р.
             </div>
         </a>
    <% })%>
