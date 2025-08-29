@@ -250,7 +250,7 @@
         }
 
         span {
-            letter-spacing: .3px !important;
+            /* letter-spacing: .3px !important; */
             font-size: 14px !important;
         }
 
@@ -313,7 +313,6 @@
         }
         
         .grButton2{
-            width: 120px;
             margin-left: 0px;
             margin-top: .9rem;
         }

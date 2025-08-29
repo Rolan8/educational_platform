@@ -116,7 +116,8 @@
             <div class="posBlock">
                 <label for="image">Изображение курса</label>
                 <div>
-                    <input type="file" name="image" id="image" accept="image/png, image/gif, image/jpeg" required>
+                    <input type="text" name="image" id="image" required>
+                    <!-- <input type="file" name="image" id="image" accept="image/png, image/gif, image/jpeg" required> -->
                 </div>
             </div>
             
@@ -160,7 +161,8 @@
             <div class="posBlock">
                 <label for="authorPhoto">Фотография автора курса</label>
                 <div>
-                <input type="file" name="authorPhoto" id="authorPhoto" accept="image/png, image/gif, image/jpeg" required>
+                <input type="text" name="authorPhoto" id="authorPhoto" required>
+                <!-- <input type="file" name="authorPhoto" id="authorPhoto" accept="image/png, image/gif, image/jpeg" required> -->
                 </div>
             </div>
 
@@ -408,7 +410,6 @@ $('#sendingButton').click((event)=>{
     
 
     let data = {
-        
 
         whatULearn: {
             skills: []
@@ -423,6 +424,8 @@ $('#sendingButton').click((event)=>{
         }
     }
 
+
+    
 
     $('input').each((id,element) => {
         // console.log(element)
@@ -453,34 +456,38 @@ $('#sendingButton').click((event)=>{
 
         data.modulesInfo[id+1] = []
 
+        // data.modulesInfo[$('.moduleName')[id]] = []
+
         let inputs = $('.moduleBlock')[id].getElementsByTagName('input')
 
 
             for(let i =0; i<inputs.length; i++){
                 data.modulesInfo[id+1].push(inputs[i].value)
+
+                // data.modulesInfo[$('.moduleName')[id]].push(inputs[i].value)
+
             }
 
 
         })
  
 
-    console.log(data)
+    // console.log(data)
 
-    console.log(typeof data)
-    
-    // JSON.stringify(data.needForStart)
-    // JSON.stringify(data.whatULearn)
-    // JSON.stringify(data.modules)
-    
-    // data.needForStart = String(data.needForStart);
-    // data.whatULearn = String(data.whatULearn);
-    // data.modules = toString(data.modules);
+
+    console.log($('#image')[0].files)
+
+    // const formData = new FormData();
+    // formData.append('file', $('#image')[0].files);
+
+    // console.log(formData)
 
     fetch('/submitTrending',{
         method: 'POST',
         enctype:"multipart/form-data", 
         headers: { 'Content-Type': 'application/json'},
         body: JSON.stringify(data)
+        // body: JSON.stringify(formData)
     })
 
    

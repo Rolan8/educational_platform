@@ -63,7 +63,7 @@ function shabPage(body){
                             </div>
         
                             <div class="grMentor">
-                                <img src="https://avatars.mds.yandex.net/i?id=76c8efab7d6adb48b33d5aefb7bf0c23_l-4907652-images-thumbs&n=13" alt="">
+                                <img src=<%= course[0].authorPhoto%>  alt="">
                                 <span>${body.author}</span>
                             </div>
         
@@ -132,105 +132,50 @@ function shabPage(body){
                                         Модули курса 
                                     </h2>
                                     <div class="moduleInfo">
-                                        Продолжительность курса <%= course[0].courseDuration%> часов
+                                        Продолжительность курса <%= course[0].courseDuration%> часа(ов)
                                     </div>
                                 </div>
-    
+
+                                <% a = JSON.parse(course[0].modulesInfo); let modulesCount = 0; let lessonsCount = 0 %>
+
                                 <div class="moduleStages">
+
+                                    <% for(let key in a){ modulesCount++ %>
                                     <div class="moStUnit">
+
                                         <div class="moStUnMainBar">
+                                            
                                             <div class="moStUnTopic">
-                                                Introducing to Web Development
+                                                Модуль <%=  key %> 
                                             </div>
         
                                             <div class="moStUnArrow">
                                                 <img src="images/chevron-bottom.svg" class="chevron" alt="">
                                             </div>
-                                        </div> 
+                                        </div>                                       
                                         
                                         <div class="moStUnMainStages">
-                                            <div class="moStUnMainStageUnit">
-                                                <div class="moStUnMainStageName">
-                                                    <img src="images/play_circle_filled.svg" alt="">
-                                                    <span>Welcome!</span>
-                                                </div>
-        
-                                                <div class="moStUnMainStageTime">
-                                                    01:24
-                                                </div>
-                                            </div>
-        
+
+                                            <% for(let i=0; i < a[key].length; i+=2){ lessonsCount++ %>
+
                                             <div class="moStUnMainStageUnit">
                                                 <div class="moStUnMainStageName">
                                                     <img src="images/Document.svg" alt="">
-                                                    <span>Syllabus download</span>
+                                                    <span><%= a[key][i] %></span>
                                                 </div>
         
                                                 <div class="moStUnMainStageTime">
-                                                    01:24
+                                                    <%= a[key][i+1] %>
                                                 </div>
                                             </div>
+
+                                            <% } %>
         
-                                            <div class="moStUnMainStageUnit">
-                                                <div class="moStUnMainStageName">
-                                                    <img src="images/Document.svg" alt="">
-                                                    <span>Courses resources</span>
-                                                </div>
-        
-                                                <div class="moStUnMainStageTime">
-                                                    01:24
-                                                </div>
-                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="moStUnit">
-                                        <div class="moStUnMainBar">
-                                            <div class="moStUnTopic">
-                                                How the Internet works
-                                            </div>
-        
-                                            <div class="moStUnArrow">
-                                                <div>
-                                                    <img src="images/chevron-bottom.svg" class="chevron" alt="">
-                                                </div>
-                                            </div>
-                                        </div> 
+
                                         
-                                        <div class="moStUnMainStages">
-                                            <div class="moStUnMainStageUnit">
-                                                <div class="moStUnMainStageName">
-                                                    <img src="images/play_circle_filled.svg" alt="">
-                                                    <span>Welcome Again!</span>
-                                                </div>
-        
-                                                <div class="moStUnMainStageTime">
-                                                    01:24
-                                                </div>
-                                            </div>
-        
-                                            <div class="moStUnMainStageUnit">
-                                                <div class="moStUnMainStageName">
-                                                    <img src="images/Document.svg" alt="">
-                                                    <span>Syllabus download</span>
-                                                </div>
-        
-                                                <div class="moStUnMainStageTime">
-                                                    01:24
-                                                </div>
-                                            </div>
-        
-                                            <div class="moStUnMainStageUnit">
-                                                <div class="moStUnMainStageName">
-                                                    <img src="images/Document.svg" alt="">
-                                                    <span>Courses resources</span>
-                                                </div>
-        
-                                                <div class="moStUnMainStageTime">
-                                                    01:24
-                                                </div>
-                                            </div>
-                                        </div>
                                     </div>
+                                    <%} %>  
                                 </div>
         
                                 <button class="showMoreModules">
@@ -246,7 +191,7 @@ function shabPage(body){
         
                                 <div class="mentorFlex">
                                     <div class="mentorPhoto">
-                                        <img src="https://avatars.mds.yandex.net/i?id=c22a6b614f3455e6e62336f9b6c2a036_l-11777771-images-thumbs&n=13" alt="">
+                                        <img src=<%= course[0].authorPhoto%> alt="Изображение не найдено">
                                     </div>
         
                                     <div class="mentorDiscription">
@@ -326,22 +271,22 @@ function shabPage(body){
         
                                 <div class="materialsInfoTitle">
                                     <div class="matGeneralInfo">
-                                        64 Document courses
+                                        Онлайн <br> обучение
                                     </div>
         
                                     <div class="matDiscount">
-                                        <div>50% OFF</div>
+                                        <div><%= course[0].preTitle %></div>
                                     </div>
                                 </div>
         
                                 <div class="materialsInfo">
                                     <div class="materialsInfoUnit">
                                         <div class="roundBlue"><img src="images/check.svg" alt=""></div>
-                                        <span>24 Modules</span>
+                                        <span> Модулей: <%= modulesCount %></span>
                                     </div>
                                     <div class="materialsInfoUnit">
                                         <div class="roundBlue"><img src="images/check.svg" alt=""></div>
-                                        <span>12 exercises</span>
+                                        <span> Занятий: <%= lessonsCount %></span>
                                     </div>
                                 </div>
         
@@ -356,13 +301,6 @@ function shabPage(body){
                         </div>
                     </div>
                 </section>
-                
-               <!-- <h1 style="text-align: center;">1</h1>
-               <h2>Zagolovok 1</h2> 
-               <b>undefined</b>
-               <span>undefined</span>
-               <span>undefined</span>
-               <span>undefined</span> -->
         
                <%- include('../components/footer.ejs')%>
         </body>

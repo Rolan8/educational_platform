@@ -3,7 +3,7 @@
     <% courses.reverse().forEach((item)=>{ %>
         <a href="/course/<%=item.id%>" class="treCo_unit" style="display: block;">
             <div class="treCo_unit_img">
-                <img src=<%= '.././'+item.image %> alt="Изображение не найдено">
+                <img src=<%= item.authorPhoto %> alt="Изображение не найдено">
                 <div class="treCo_unit_absolute">
                     <%= item.preTitle %>1
                 </div>

@@ -45,15 +45,22 @@ app.get('/admin', async (req,res)=>{
 
 app.post('/submitTrending', async (req,res)=>{
   // res.send(req.body)
+
+  // console.log(req.body)
+
   // return false
 
-  // let body = await filter.filterImage(req.files,req.body)
+  // console.log(req.body.imageData);
+
+  // req.body = await filter.filterImage(req.files,req.body)
 
   // console.log(req.body.image)
   
   // req.body.image = "clientImages/" + req.body.image
 
   // req.body.image.mv("public/" + req.body.image)
+
+
 
   await db.addCourses(req.body);
 

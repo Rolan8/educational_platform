@@ -2,6 +2,7 @@
     background-color: #021934;
     color: white;
     padding-top: 3rem;
+    padding-bottom: 3rem;
     display: flex;
     justify-content: space-evenly;
     column-gap: 1rem;
@@ -15,7 +16,7 @@ h1{
     font-family: "Rubik", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
-    font-size: 64px;
+    font-size: 60px;
     margin: 0;
     margin-top: 1rem;
     line-height: 1.4;
@@ -31,7 +32,7 @@ h1{
 .al_search{
     height: 80px;
     position: relative;
-    margin: 4rem 0 3rem 0 ;
+    margin: 3rem 0 3rem 0 ;
 }
 
 
@@ -83,7 +84,8 @@ h1{
 
 .al_innerFlex{
     display: flex;
-    gap: 3rem;
+    column-gap: 3rem;
+    row-gap: 1.2rem;
     flex-wrap: wrap;
 }
 
@@ -105,7 +107,7 @@ h1{
 
 .amazing_right{
     flex-basis: 529px;
-    height: 683px;
+    height: 615px;
     background-color: #E5E5E5;
     border-radius: 8px;
     position: relative;

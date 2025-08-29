@@ -116,6 +116,7 @@ h1{
         background-color: #F72585;
         color: white;
         width: 226px;
+     white-space: nowrap;
         &:hover{
             background-color: #2576f7;
             color: #FFF5F9;
@@ -123,6 +124,7 @@ h1{
         
     }
     .grButton2{
+        white-space: nowrap;
         background-color: #FFF5F9;
         color: #F72585;
         margin-left: 1rem;
@@ -155,7 +157,7 @@ h1{
 
 .courseH2{
     margin-top: 5.5rem;
-    margin-bottom: 2.4rem;
+    margin-bottom: 2.2rem;
     color: #1C3554;
     font-size: 2rem;
 }
@@ -286,7 +288,7 @@ h1{
     .moStUnMainStageName{
         word-spacing: 4px;
         span{
-            letter-spacing: .3px;
+            line-height: 1.8;
             font-weight: 600;
             color: #1C3554;
             font-size: 16px;
@@ -326,16 +328,16 @@ h1{
 
 .mentorFlex{
     display: flex;
-    gap: 2rem;
+    gap: 1.4rem;
 }
 
 
 .mentorP{
-    font-size: 1rem;
+    font-size: 14px;
         color: #808080;
-        line-height: 1.6;
+        line-height: 1.7;
         letter-spacing: .3px;
-        margin-top: 1.2rem;
+        margin-top: .9rem;
         margin-bottom: 2.5rem;
 }
 
@@ -382,11 +384,16 @@ h1{
 
 .mentorPhoto{
     /* max-width: 300px; */
+    flex: 1;
     img{
-        width: max(100%,200px);
+        width: 100%;
         height: 100%;
         object-fit: cover;
     }
+}
+
+.mentorDiscription{
+    flex: 1.5;
 }
 
 .moreCourses{
