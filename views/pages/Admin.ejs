@@ -17,8 +17,8 @@
         padding: 20px;
         background-color: black;
         color: white;
-        display: flex;
-        justify-content: center;
+        /* display: flex;
+        justify-content: center; */
     }
 
     .CRUDWithCourses form{
@@ -110,9 +110,37 @@
         <%= item.id%>
     <% })%> -->
     <!-- id="CRUDWithCourses" class="CRUDWithCourses" -->
+
+
     <section id="CRUDWithCourses" class="CRUDWithCourses">
+
+        <form action="/uploadFiles" method="post" enctype="multipart/form-data" class="posBlock">
+            <div class="posBlock">
+                <label for="promoImage">Изображение курса</label>
+                <div>
+                    <input type="file" name="promoImage" id="promoImage" accept="image/png, image/jpeg" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="promoVideo">Промо видео курса</label>
+                <div>
+                <input type="file" name="promoVideo" id="promoVideo" accept="video/*" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="authorImage">Фотография автора курса</label>
+                <div>
+                    <input type="file" name="authorImage" id="authorImage" accept="image/png, image/jpeg" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submitButton" id="uploadFiles">Загрузить файлы на сервер</button>
+                <!-- <input type="submit" value="Отправить"> -->
+        </form>
+
         <form action="/submitTrending" method="post" id="CRUDWithCoursesForm" enctype="multipart/form-data">
-            
             <div class="posBlock">
                 <label for="image">Изображение курса</label>
                 <div>
@@ -285,6 +313,7 @@
 
     let skillCounter = 1;
 
+
     $('#addSkill').click(()=>{
         skillCounter++
        $(`<div>
@@ -298,6 +327,8 @@
             skillCounter--
         }
     })
+
+    // $('#addSkill').click();
 
 
     let reqCounter = 1;
@@ -427,7 +458,7 @@ $('#sendingButton').click((event)=>{
 
     
 
-    $('input').each((id,element) => {
+    $('#CRUDWithCoursesForm').find($('input')).each((id,element) => {
         // console.log(element)
         if(id<=7){
             if(element.type == "file"){

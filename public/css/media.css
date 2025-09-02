@@ -7,9 +7,9 @@
         flex-basis: 90%;
     }
 
-    .grButtons{
+    /* .grButtons{
         transform: none
-    }
+    } */
 }
 
 @media(width < 1113px){

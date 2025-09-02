@@ -19,6 +19,8 @@ function shabPage(body){
           src="https://code.jquery.com/jquery-3.7.1.min.js"
           integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
           crossorigin="anonymous"></script>
+
+          <script src="https://yastatic.net/share2/share.js"></script>
            
         </head>
         
@@ -61,15 +63,17 @@ function shabPage(body){
                                     20327 Студентов
                                 </span>
                             </div>
-        
+                            
                             <div class="grMentor">
-                                <img src=<%= course[0].authorPhoto%>  alt="">
+                                <!-- <img src=<%= course[0].authorPhoto%> alt="Изображение не найдено"> -->
+                                <img src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.jpg" alt="">
                                 <span>${body.author}</span>
                             </div>
         
                             <div class="grButtons">
                                 <button class="grButton1"><span>В желаемое</span> <img src="images/plus.svg" alt=""></button>
-                                <button class="grButton2"><span>Поделиться</span> <img src="images/share.svg" alt=""></button> 
+                                <!-- <button class="grButton2"><span>Поделиться</span> <img src="images/share.svg" alt=""></button>  -->
+                                <div class="ya-share2" data-curtain data-size="l" data-shape="round" data-services="vkontakte,telegram,whatsapp"></div>
                             </div>
                     </div>
                 </section>
@@ -95,7 +99,7 @@ function shabPage(body){
                                 
                                 <div class="objectivesFlex">                               
                                     
-                                    
+                                    <!-- <%= course[0].id%> -->
                                     <% let a = JSON.parse(course[0].whatULearn);%>
                                                                
                                     <% for(let i = 0; i< a.skills.length; i++){ %>
@@ -191,7 +195,9 @@ function shabPage(body){
         
                                 <div class="mentorFlex">
                                     <div class="mentorPhoto">
-                                        <img src=<%= course[0].authorPhoto%> alt="Изображение не найдено">
+                                        <!-- <img src=<%= course[0].authorPhoto%> alt="Изображение не найдено"> -->
+                                        <img src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.jpg" 
+                                        onerror="this.onerror=null; this.src='clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.png'" alt="No image">
                                     </div>
         
                                     <div class="mentorDiscription">
@@ -240,6 +246,13 @@ function shabPage(body){
                                 <h2 class="courseH2">
                                     Бесплатный вводный урок
                                 </h2>
+
+                                <video src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" style="max-width: 100%;"  controls>
+                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.AVI" type="video/AVI">
+                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.MKV" type="video/MKV">
+                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.webm" type="video/webm">
+                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" type="video/mp4">
+                                </video>
                             </div>
         
                             <div class="feedBack">
@@ -262,7 +275,20 @@ function shabPage(body){
         
                         <div class="courseBue">
                             <div class="cBueIntro">
-                                <video src="" controls></video>
+                                <video src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" controls>
+                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.AVI" type="video/AVI">
+                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.MKV" type="video/MKV">
+                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.webm" type="video/webm">
+                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" type="video/mp4">
+                                </video>
+                                <!-- <iframe
+                                    width="100%"
+                                    height="100%"
+                                    src="https://rutube.ru/play/embed/7bb7ea68b8d3bab80670250e49fe4a9c"
+                                    frameBorder="0"
+                                    allow="clipboard-write; autoplay"
+                                    allowFullScreen
+                                ></iframe> -->
                             </div>
                             <div class="courseBuePadd">
                                 <h2>
@@ -320,6 +346,8 @@ function shabPage(body){
                    $('.chevron').eq(index).attr('src','images/chevron-bottom.svg')
                 })
             })
+
+            $('#authorPhoto').src = body.authorPhoto
             
             // images/chevron-top.svg
         

@@ -20,6 +20,7 @@ app.use(express.static(__dirname + '/public'));
 
 app.use(fileUpload({}));
 
+
 app.get('/', async (req, res) => {
   const courses = await db.getCourses();
   res.format({
@@ -43,43 +44,82 @@ app.get('/admin', async (req,res)=>{
   })
 })
 
-app.post('/submitTrending', async (req,res)=>{
-  // res.send(req.body)
-
-  // console.log(req.body)
-
-  // return false
-
-  // console.log(req.body.imageData);
-
-  // req.body = await filter.filterImage(req.files,req.body)
-
-  // console.log(req.body.image)
+app.post('/uploadFiles', async (req,res)=>{
+  const courses = await db.getCourses();
+  // fs.mkdir(`public/course/clientFiles/course_${courses[courses.length].id+1}`,
+  // (error) => { if (error) console.log(error); else console.log("Папка создана"); })
   
-  // req.body.image = "clientImages/" + req.body.image
+  let courseId = 0;
 
-  // req.body.image.mv("public/" + req.body.image)
+  if(courses.length == 0){
+    fs.mkdir(`public/course/clientFiles/course_1`,
+    (error) => { if (error) console.log(error); else console.log("Папка создана"); })
+    courseId = 1;
+  }
+
+  else{
+    fs.mkdir(`public/course/clientFiles/course_${courses[courses.length-1].id+1}`,
+    (error) => { if (error) console.log(error); else console.log("Папка создана"); })
+    courseId = courses[courses.length - 1].id+1;
+  }
+
+  
+
+  let promise = new Promise((resolve, reject) => {
+    req.files.promoImage.mv(`public/course/clientFiles/course_${courseId}/` + req.files.promoImage.name)
+    req.files.authorImage.mv(`public/course/clientFiles/course_${courseId}/` + req.files.authorImage.name)
+    req.files.promoVideo.mv(`public/course/clientFiles/course_${courseId}/` + req.files.promoVideo.name)
+
+    resolve('result')
+  })
 
 
+  promise.then(()=>{
+    setTimeout(()=>{
+      let fileTypes = Object.keys(req.files).join(',').split(',');
+      let counterFileTypes = 0;
+
+      for(let i in req.files) {
+        
+        fs.rename(`public/course/clientFiles/course_${courseId}/` + req.files[i].name,`public/course/clientFiles/course_${courseId}/course_${courseId}_${fileTypes[counterFileTypes]}.${req.files[i].name.slice(-3)}`,
+
+        (err) => {if (err) {console.error('Ошибка при переименовании файла:', err);return;}})
+
+        counterFileTypes++
+      }
+
+  },1000)
+   
+  })
+    res.send(200)
+
+})
+
+app.post('/submitTrending', async (req,res)=>{
+
+  // if(req.body.image == ''){
+  //   req.body.image = 
+  // }
+
+  console.log(req.body)
 
   await db.addCourses(req.body);
 
-  console.log(typeof req.body)
-  console.log(req.body)
- 
-  
   const course = await db.getOneCourseWithDisc(req.body.courseDisc);
+
+  // req.body.authorPhoto =`clientFiles/course_${course[0].id}/course_${course[0].id}_authorImage`
+
+  // course = await db.getOneCourseWithDisc(req.body.courseDisc);
   // const courseWithInfo = shablonCourse.replace('{RECIEVEDDATA}',JSON.stringify(req.body))
 
   let allData = shablonCourse(req.body)
 
-  console.log(course[0].id)
   fs.writeFile(`./views/pages/courses/course_${course[0].id}.ejs`, allData, function (err) {  
     if (err) throw err;  
     console.log('File is created successfully.');  
   });  
 
-  res.redirect('/admin')
+  res.redirect(`/course/${course[0].id}`)
   // res.redirect(`/course/${course[0].id}`)
 })
 
@@ -94,7 +134,19 @@ app.get('/course/:id', async (req,res)=>{
 })
 
 app.post('/deleteTrending', async (req,res)=>{
+
   await db.deleteCourse(req.body.deleteCourse);
+
+  fs.unlink(`views/pages/courses/course_${req.body.deleteCourse}.ejs`,function(err){
+    if(err) return console.log(err);
+    console.log('file deleted successfully');
+})
+
+  fs.rm(`public/course/clientFiles/course_${req.body.deleteCourse}`, {recursive: true, force: true,}, function(err){
+    if(err) return console.log(err);
+    console.log('file deleted successfully');
+})
+
   return res.redirect('/admin')
 })
 
