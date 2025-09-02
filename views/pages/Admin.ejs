@@ -136,7 +136,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="submitButton" id="uploadFiles">Загрузить файлы на сервер</button>
+            <button type="submit" class="submitButton" id="uploadFiles" style="display: none;">Загрузить файлы на сервер</button>
                 <!-- <input type="submit" value="Отправить"> -->
         </form>
 
@@ -144,15 +144,22 @@
             <div class="posBlock">
                 <label for="image">Изображение курса</label>
                 <div>
-                    <input type="text" name="image" id="image" required>
+                    <input type="text" name="image" id="image" class="mainData" required>
                     <!-- <input type="file" name="image" id="image" accept="image/png, image/gif, image/jpeg" required> -->
                 </div>
             </div>
             
             <div class="posBlock">
-                <label for="preTitle">Введите короткий заголовок</label>
+                <label for="preTitle">Категория курса</label>
                 <div>
-                    <input type="text" name="preTitle" id="preTitle" required>
+                    <!-- <input type="text" name="preTitle" id="preTitle" required> -->
+
+                    <select name="preTitle" id="preTitle" class="mainData">
+                        <option value="Разработка (IT)">Разработка (IT)</option>
+                        <option value="Бизнес">Бизнес</option>
+                        <option value="Арт и дизайн">Арт и дизайн</option>
+                        <option value="Маркетинг">Маркетинг</option>
+                    </select>
                 </div>
                 
             </div>
@@ -160,21 +167,21 @@
             <div class="posBlock">
                 <label for="title">Введите заголовок</label>
                 <div>
-                     <input type="text" name="title" id="title" required>
+                     <input type="text" name="title" id="title" class="mainData" required>
                 </div>
             </div>
 
             <div class="posBlock">
                 <label for="author">Автор курса</label>
                 <div>
-                <input type="text" name="author" id="author" required>
+                <input type="text" name="author" id="author" class="mainData" required>
                 </div>
             </div>
 
             <div class="posBlock">
                 <label for="authorSpec">Специализация автора курса</label>
                 <div>
-                <input type="text" name="authorSpec" id="authorSpec" required>
+                <input type="text" name="authorSpec" id="authorSpec" class="mainData" required>
                 </div>
             </div>
 
@@ -189,7 +196,7 @@
             <div class="posBlock">
                 <label for="authorPhoto">Фотография автора курса</label>
                 <div>
-                <input type="text" name="authorPhoto" id="authorPhoto" required>
+                <input type="text" name="authorPhoto" id="authorPhoto" class="mainData" required>
                 <!-- <input type="file" name="authorPhoto" id="authorPhoto" accept="image/png, image/gif, image/jpeg" required> -->
                 </div>
             </div>
@@ -217,14 +224,14 @@
             <div class="posBlock">
                 <label for="coursePrice">Цена курса</label>
                 <div>
-                <input type="number" name="coursePrice" id="coursePrice" required>
+                <input type="number" name="coursePrice" id="coursePrice" class="mainData" required>
                 </div>
             </div>
 
             <div class="posBlock">
                 <label for="courseDuration">Продолжительность курса в часах</label>
                 <div>
-                <input type="number" name="courseDuration" id="courseDuration" required>
+                <input type="number" name="courseDuration" id="courseDuration" class="mainData" required>
                 </div>
             </div>
 
@@ -438,8 +445,9 @@
 
 $('#sendingButton').click((event)=>{
     event.preventDefault();
-    
 
+    $('#uploadFiles').click();
+    
     let data = {
 
         whatULearn: {
@@ -458,16 +466,11 @@ $('#sendingButton').click((event)=>{
 
     
 
-    $('#CRUDWithCoursesForm').find($('input')).each((id,element) => {
+    $('#CRUDWithCoursesForm').find($('.mainData')).each((id,element) => {
         // console.log(element)
-        if(id<=7){
-            if(element.type == "file"){
-                data[element.name] = element.files
-            }
-            else{
+        
                 data[element.name] = element.value
-            }
-        }
+        
         
     });
 
@@ -505,21 +508,25 @@ $('#sendingButton').click((event)=>{
 
     // console.log(data)
 
-
-    console.log($('#image')[0].files)
+        console.log(data)
+    // console.log($('#image')[0].files)
 
     // const formData = new FormData();
     // formData.append('file', $('#image')[0].files);
 
     // console.log(formData)
 
-    fetch('/submitTrending',{
-        method: 'POST',
-        enctype:"multipart/form-data", 
-        headers: { 'Content-Type': 'application/json'},
-        body: JSON.stringify(data)
-        // body: JSON.stringify(formData)
-    })
+    
+    setTimeout(()=>{
+        fetch('/submitTrending',{
+                method: 'POST',
+                enctype:"multipart/form-data", 
+                headers: { 'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+                // body: JSON.stringify(formData)
+            })
+    },4000)
+    
 
    
 })

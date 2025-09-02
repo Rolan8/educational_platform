@@ -66,7 +66,10 @@ function shabPage(body){
                             
                             <div class="grMentor">
                                 <!-- <img src=<%= course[0].authorPhoto%> alt="Изображение не найдено"> -->
-                                <img src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.jpg" alt="">
+                                <!-- <img src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.jpg" alt=""> -->
+                                <!-- <img src="clientFiles/course_<%= course[0].id%>/authorImage.jpg" alt=""> -->
+                                <img src="clientFiles/course_<%= course[0].id%>/authorImage.jpg" 
+                                        onerror="this.onerror=null; this.src='clientFiles/course_<%= course[0].id%>/authorImage.png'" alt="No image">
                                 <span>${body.author}</span>
                             </div>
         
@@ -196,8 +199,14 @@ function shabPage(body){
                                 <div class="mentorFlex">
                                     <div class="mentorPhoto">
                                         <!-- <img src=<%= course[0].authorPhoto%> alt="Изображение не найдено"> -->
-                                        <img src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.jpg" 
-                                        onerror="this.onerror=null; this.src='clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.png'" alt="No image">
+
+                                        <!-- <img src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.jpg" 
+                                        onerror="this.onerror=null; this.src='clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_authorImage.png'" alt="No image"> -->
+
+                                        <img src="clientFiles/course_<%= course[0].id%>/authorImage.jpg" 
+                                        onerror="this.onerror=null; this.src='clientFiles/course_<%= course[0].id%>/authorImage.png'" alt="No image">
+
+                                        <!-- <img src="clientFiles/course_<%= course[0].id%>/authorImage.jpg" alt=""> -->
                                     </div>
         
                                     <div class="mentorDiscription">
@@ -247,11 +256,18 @@ function shabPage(body){
                                     Бесплатный вводный урок
                                 </h2>
 
-                                <video src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" style="max-width: 100%;"  controls>
+                                <!-- <video src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" style="max-width: 100%;"  controls>
                                     <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.AVI" type="video/AVI">
                                     <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.MKV" type="video/MKV">
                                     <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.webm" type="video/webm">
                                     <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" type="video/mp4">
+                                </video> -->
+
+                                <video src="clientFiles/course_<%= course[0].id%>/promoVideo.mp4" style="max-width: 100%;"  controls>
+                                    <source src="clientFiles/course_<%= course[0].id%>/promoVideo.AVI" type="video/AVI">
+                                    <source src="clientFiles/course_<%= course[0].id%>/promoVideo.MKV" type="video/MKV">
+                                    <source src="clientFiles/course_<%= course[0].id%>/promoVideo.webm" type="video/webm">
+                                    <source src="clientFiles/course_<%= course[0].id%>/promoVideo.mp4" type="video/mp4">
                                 </video>
                             </div>
         
@@ -275,11 +291,11 @@ function shabPage(body){
         
                         <div class="courseBue">
                             <div class="cBueIntro">
-                                <video src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" controls>
-                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.AVI" type="video/AVI">
-                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.MKV" type="video/MKV">
-                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.webm" type="video/webm">
-                                    <source src="clientFiles/course_<%= course[0].id%>/course_<%= course[0].id%>_promoVideo.mp4" type="video/mp4">
+                                <video src="clientFiles/course_<%= course[0].id%>/promoVideo.mp4" style="max-width: 100%;"  controls>
+                                    <source src="clientFiles/course_<%= course[0].id%>/promoVideo.AVI" type="video/AVI">
+                                    <source src="clientFiles/course_<%= course[0].id%>/promoVideo.MKV" type="video/MKV">
+                                    <source src="clientFiles/course_<%= course[0].id%>/promoVideo.webm" type="video/webm">
+                                    <source src="clientFiles/course_<%= course[0].id%>/promoVideo.mp4" type="video/mp4">
                                 </video>
                                 <!-- <iframe
                                     width="100%"

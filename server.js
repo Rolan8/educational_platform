@@ -66,8 +66,11 @@ app.post('/uploadFiles', async (req,res)=>{
   
 
   let promise = new Promise((resolve, reject) => {
-    req.files.promoImage.mv(`public/course/clientFiles/course_${courseId}/` + req.files.promoImage.name)
+
+    req.files.promoImage.mv(`public/course/clientFiles/course_${courseId}/` + req.files.promoImage.name);
+
     req.files.authorImage.mv(`public/course/clientFiles/course_${courseId}/` + req.files.authorImage.name)
+
     req.files.promoVideo.mv(`public/course/clientFiles/course_${courseId}/` + req.files.promoVideo.name)
 
     resolve('result')
@@ -81,8 +84,9 @@ app.post('/uploadFiles', async (req,res)=>{
 
       for(let i in req.files) {
         
-        fs.rename(`public/course/clientFiles/course_${courseId}/` + req.files[i].name,`public/course/clientFiles/course_${courseId}/course_${courseId}_${fileTypes[counterFileTypes]}.${req.files[i].name.slice(-3)}`,
-
+        fs.rename(`public/course/clientFiles/course_${courseId}/` + req.files[i].name,
+        //`public/course/clientFiles/course_${courseId}/course_${courseId}_${fileTypes[counterFileTypes]}.${req.files[i].name.slice(-3)}`,
+        `public/course/clientFiles/course_${courseId}/${fileTypes[counterFileTypes]}${req.files[i].name.substr(req.files[i].name.indexOf('.'))}`,
         (err) => {if (err) {console.error('Ошибка при переименовании файла:', err);return;}})
 
         counterFileTypes++
@@ -91,9 +95,10 @@ app.post('/uploadFiles', async (req,res)=>{
   },1000)
    
   })
-    res.send(200)
+    // res.send(200)
 
 })
+
 
 app.post('/submitTrending', async (req,res)=>{
 
@@ -101,11 +106,26 @@ app.post('/submitTrending', async (req,res)=>{
   //   req.body.image = 
   // }
 
+
   console.log(req.body)
 
   await db.addCourses(req.body);
 
   const course = await db.getOneCourseWithDisc(req.body.courseDisc);
+
+
+  fs.readdir("public/course/clientFiles",function(err, list){
+      
+    fs.rename(`public/course/clientFiles/${list[list.length-1]}`,`public/course/clientFiles/course_${course[0].id}`,
+      (err) => {if (err) {console.error('Ошибка при переименовании файла:', err);return;}})
+
+    console.log(list[list.length-1]);
+  })
+  
+
+
+ 
+
 
   // req.body.authorPhoto =`clientFiles/course_${course[0].id}/course_${course[0].id}_authorImage`
 

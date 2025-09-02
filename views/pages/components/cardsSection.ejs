@@ -3,11 +3,14 @@
     <% courses.reverse().forEach((item)=>{ %>
         <a href="/course/<%=item.id%>" class="treCo_unit" style="display: block;">
             <div class="treCo_unit_img">
-                <!-- <img src=<%= item.authorPhoto %> alt="Изображение не найдено"> -->
-
-                <img src="course/clientFiles/course_<%= item.id%>/course_<%= item.id%>_promoImage.png" 
-                onerror="this.onerror=null; this.src='course/clientFiles/course_<%= item.id%>/course_<%= item.id%>_promoImage.jpg'" 
+                <img src="course/clientFiles/course_<%= item.id%>/promoImage.png" 
+                onerror="this.onerror=null; this.src='course/clientFiles/course_<%= item.id%>/promoImage.jpg'" 
                 alt="Изображение не найдено">
+
+                <!-- <img src="course/clientFiles/course_<%= item.id%>/course_<%= item.id%>_promoImage.png" 
+                onerror="this.onerror=null; this.src='course/clientFiles/course_<%= item.id%>/course_<%= item.id%>_promoImage.jpg'" 
+                alt="Изображение не найдено"> -->
+                
                 <div class="treCo_unit_absolute">
                     <%= item.preTitle %>
                 </div>
