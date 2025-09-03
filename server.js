@@ -33,6 +33,18 @@ app.get('/', async (req, res) => {
   })
 })
 
+app.get('/artdesign', async (req, res) => {
+  const courses = await db.getTopicCourses("Арт и дизайн");
+  res.format({
+    html: ()=>{
+      res.render('pages/topics/artAndDesign.ejs',{
+        courses:courses,
+        // dirname:__dirname + '/public/'
+      })
+    }
+  })
+})
+
 app.get('/admin', async (req,res)=>{
   const courses = await db.getCourses();
   res.format({
@@ -139,8 +151,8 @@ app.post('/submitTrending', async (req,res)=>{
     console.log('File is created successfully.');  
   });  
 
-  res.redirect(`/course/${course[0].id}`)
   // res.redirect(`/course/${course[0].id}`)
+  // res.reload()
 })
 
 app.get('/course/:id', async (req,res)=>{

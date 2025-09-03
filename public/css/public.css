@@ -17,6 +17,11 @@ body{
   margin: 0 auto 6rem auto;
 }
 
+.maxWidth2 {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
 .maxWidth3{
   max-width: 1220px;
   margin: 0 auto;

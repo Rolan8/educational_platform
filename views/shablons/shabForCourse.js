@@ -31,7 +31,7 @@ function shabPage(body){
                     <div class="maxWidth2">
                         <div class="path">
                             <a href="/">Домашняя</a> <img src="images/Arrow_right.svg" alt="">
-                            Программирование <img src="images/Arrow_right.svg" alt="">
+                            <%= course[0].preTitle %> <img src="images/Arrow_right.svg" alt="">
                             <span class="grAreaWhiteSpan">${body.title}</span>
                         </div>
                     </div>
@@ -40,6 +40,8 @@ function shabPage(body){
                             <h1 class="courseH1">
                             ${body.title}
                             </h1>
+
+                            <p class="profDescribe">${body.profDescribe}</p>
         
                             <div class="grAreaRating">
                                 <span class="stars">

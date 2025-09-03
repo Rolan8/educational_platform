@@ -177,6 +177,10 @@
         }
     }
 
+    .profDescribe{
+        font-size: 14px;
+    }
+
     .objectivesFlex{
         padding: 1.2rem 10px;
         gap: 1.4rem 0;

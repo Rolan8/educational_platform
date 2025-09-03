@@ -141,10 +141,12 @@
         </form>
 
         <form action="/submitTrending" method="post" id="CRUDWithCoursesForm" enctype="multipart/form-data">
+
             <div class="posBlock">
-                <label for="image">Изображение курса</label>
+                <label for="profDescribe">Описание профессии</label>
                 <div>
-                    <input type="text" name="image" id="image" class="mainData" required>
+                    <textarea name="profDescribe" id="profDescribe" class="textareaDisc1" rows="10"></textarea>
+                    <!-- <input type="text" name="image" id="image" class="mainData" required> -->
                     <!-- <input type="file" name="image" id="image" accept="image/png, image/gif, image/jpeg" required> -->
                 </div>
             </div>
@@ -188,7 +190,7 @@
             <div class="posBlock">
                 <label for="authorDisc">Описание автора курса</label>
                 <div>
-                <textarea class="textareaDisc1" type="text" name="authorDisc" id="authorDisc" rows="10" required>
+                <textarea class="textareaDisc1" name="authorDisc" id="authorDisc" rows="10" required>
                     </textarea>
                 </div>
             </div>
@@ -238,7 +240,7 @@
             <div class="posBlock">
                 <label for="courseDisc">Описание курса</label>
                 <div>
-                <textarea class="textareaDisc1" type="text" name="courseDisc" id="courseDisc" rows="10" required>
+                <textarea class="textareaDisc1" name="courseDisc" id="courseDisc" rows="10">
                     </textarea>
                 </div>
             </div>

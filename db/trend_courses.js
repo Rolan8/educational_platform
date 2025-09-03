@@ -5,6 +5,9 @@ const CRUD = {
     getCourses(){
         return knex("trendCourses").select("*")
     },
+    getTopicCourses(select){
+        return knex("trendCourses").select("*").where('preTitle', select);
+    },
     addCourses(course){
         return knex("trendCourses").insert(course)
     },

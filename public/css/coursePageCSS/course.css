@@ -43,6 +43,13 @@ h1{
     margin: 0;
 }
 
+.profDescribe{
+    color: white;
+    line-height: 1.6;
+    font-size: 1.2rem;
+    max-width: 800px;
+}
+
 
 .grAreaRating{
     margin:2.2rem 0;
