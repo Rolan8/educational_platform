@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арт и дизайн</title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/homePageCSS/trendingSection.css">
+    <link rel="stylesheet" href="/css/homePageCSS/topCategSection.css">
+    <link rel="stylesheet" href="/css/footer.css">
+
+    <link rel="stylesheet" href="/css/courseTopicCSS/topic.css">
+    <link rel="stylesheet" href="/css/media.css">
+
+    <script
+          src="https://code.jquery.com/jquery-3.7.1.min.js"
+          integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+          crossorigin="anonymous">
+    </script>
+
+</head>
+<body>
+    <%- include('../../components/header.ejs')%>
+
+    <div class="container">
+        <!-- <div class="maxWidth2"> -->
+            <div class="mainBg" style="background-image: url('https://ucare.timepad.ru/975a2ae1-dbc8-4b96-bf94-4948b558515a/poster_event_704942.jpg')">
+                <div class="maxWidth2">
+                    <div class="path">
+                        <a href="/">Домашняя</a> <img src="images/arrows/Arrow_right.svg" alt="">
+                        <span class="grAreaWhiteSpan">Арт и дизайн</span>
+                    </div>
+
+                    <h1>
+                        Арт и дизайн
+                    </h1>
+                    <div><b>Здесь вы найдете все курсы данной категории.</b></div>
+                    <p class="categoryDiscript">
+                        Арт-дизайн — направление в дизайне, которое объединяет художественные принципы с функциональностью предметов. Главная задача арт-дизайна — создание эстетически значимых объектов, которые сохраняют практическое применение.
+                        Арт может рассматриваться и как особая зона риска между искусством и дизайном. Это где визуальный язык работает на уровне подсознания, а образ рождается не ради красоты, а ради удара. Арт-дизайн допускает иррациональность, работает через метафору, парадокс, символ, культурный код.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="maxWidth2">
+
+            <div class="categoryBlock">
+                <h2>
+                    Курсы по теме «Арт и дизайн»
+                </h2>
+
+                    <%- include('../../components/cardsSection.ejs')%>
+            </div>
+
+            <section class="allCategories">
+                <h2 class="tCategH2">
+                    Другие категории
+                </h2>
+                <div class="tCategFlex">
+                    <a href="/business" class="tcFlexUnit" style="background-image: url(https://i.pinimg.com/originals/52/65/35/526535ad3a1568ce9888f3e01caa7aa9.jpg);">
+                        <div>
+                            Бизнес
+                        </div>
+                    </a>
+            
+                    <!-- <a href="/artdesign" class="tcFlexUnit">
+                        <div>
+                            Арт и дизайн
+                        </div>
+                    </a> -->
+            
+                    <a href="/development" class="tcFlexUnit">
+                        <div>
+                            Разработка (IT)
+                        </div>
+                    </a>
+                    <a href="/marketing" class="tcFlexUnit">
+                        <div>
+                            Маркетинг
+                        </div>
+                    </a>
+                    <a href="/videography" class="tcFlexUnit">
+                        <div>
+                            Видео монтаж
+                        </div>
+                    </a>
+                    <a href="/photography" class="tcFlexUnit">
+                        <div>
+                            Фотография
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <%- include('../../components/footer.ejs')%>
+</body>
+
+<script>
+    // alert($('img')[0].src)
+    // $('img')[0].src = "../" + $('img')[0].src
+
+    // $('.treCo_unit_img').each(elem => {
+    //     $(elem).children('img').src = "../"+$(elem).children('img').src
+    // });
+</script>
+</html>

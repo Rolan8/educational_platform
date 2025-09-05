@@ -8,112 +8,27 @@
     src="https://code.jquery.com/jquery-3.7.1.min.js"
     integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
     crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/css/admin/admin.css">
 </head>
-
-<style>
-    .CRUDWithCourses{
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px;
-        background-color: black;
-        color: white;
-        /* display: flex;
-        justify-content: center; */
-    }
-
-    .CRUDWithCourses form{
-        width: 100%;
-    }
-
-    .posBlock:not(:last-child){
-        margin-bottom: 25px;
-        >div{
-            margin-top: 5px;
-            input,select{
-                width: 100%;
-                box-sizing: border-box;
-                height: 30px;
-            }
-        }
-    }
-
-    .submitButton{
-        width: 100%;
-        box-sizing: border-box;
-        height: 40px;
-        
-    }
-
-    .textareaDisc1{
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .addSkill{
-        color: white;
-        width: 100%;
-        height: 40px;
-        line-height: 40px;
-        text-align: center;
-        background-color: grey;
-        cursor: pointer;
-        &:hover{
-            background-color: lightgray;
-            font-weight: bold;
-            color: black;
-        }
-    }
-
-    h2{
-        text-align: center;
-        margin:2rem 0 .8rem 0;
-    }
-
-    .moduleTitle{
-        line-height: 1.8;
-    }
-
-    .addModule{
-        width: 100%;
-    }
-
-    .flexModule{
-        display: flex;
-        gap: 1rem;
-        margin-bottom: 1rem;
-        >div{
-            flex:1
-        }
-    }
-
-    .addSkill{
-        margin-top: 5px;
-    }
-
-    .flexModuleTitle{
-        margin-bottom: 3px;
-    }
-
-    .moduleName{
-        font-weight: bold;
-        margin-bottom: 5px;
-        font-size: 1.2rem;
-    }
-
-    .hiddenBlock{
-        display: none;
-    }
-</style>
 
 <body>
     <!-- <% courses.forEach((item)=>{ %>
         <%= item.id%>
     <% })%> -->
     <!-- id="CRUDWithCourses" class="CRUDWithCourses" -->
+<div class="flexAdmin">
 
+    <section class="mainMenu">
+        <div class="selectAction">
+            Добавить курс
+        </div>
+        <div class="selectAction">
+            Добавить категорию
+        </div>
+    </section>
 
-    <section id="CRUDWithCourses" class="CRUDWithCourses">
-
+    <section id="CRUDWithCourses" class="CRUDWithCourses CRUDCoursesAdd">
+        <h2 style="margin-top: 0;">Медиа-файлы курса</h2>
         <form action="/uploadFiles" method="post" enctype="multipart/form-data" class="posBlock">
             <div class="posBlock">
                 <label for="promoImage">Изображение курса</label>
@@ -141,7 +56,7 @@
         </form>
 
         <form action="/submitTrending" method="post" id="CRUDWithCoursesForm" enctype="multipart/form-data">
-
+            <h2>Описание курса</h2>
             <div class="posBlock">
                 <label for="profDescribe">Описание профессии</label>
                 <div>
@@ -298,8 +213,36 @@
             <button type="submit" id="sendingButton" class="submitButton">Отправить на модерацию</button>
         </form>
     </section>
-<hr>
-    <section id="CRUDWithCourses" class="CRUDWithCourses">
+
+    <section id="CRUDWithCategs" class="CRUDWithCourses CRUDCoursesAdd">
+        <form action="/addCourseCategory" method="post" id="CRUDWithCategoriesForm" enctype="multipart/form-data">
+            <div class="posBlock">
+                <label for="categoryImage">Изображение категории</label>
+                <div>
+                    <input type="file" name="categoryImage" id="categoryImage" accept="image/png, image/jpeg" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="categoryName">Название категории</label>
+                <div>
+                     <input type="text" name="categoryName" id="categoryName" required>
+                </div>
+            </div>
+            <div class="posBlock">
+                <label for="categoryDescribe">Описание категории</label>
+                <div>
+                    <textarea name="categoryDescribe" id="categoryDiscribe" style="width: 100%; box-sizing: border-box;" rows="10" required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" id="sendingCateg" class="submitButton">Добавить категорию</button>
+        </form>
+    </section>
+
+<!-- <hr> -->
+
+    <section class="CRUDWithCourses CRUDCoursesDelete">
         <form action="/deleteTrending" method="post" enctype="multipart/form-data">
             <div class="posBlock">
                 <label for="starCount">Удалить курс</label>
@@ -313,228 +256,12 @@
                     </select>
                 </div>
             </div>
-            <button type="submit" class="submitButton">Send</button>
+            <button type="submit" class="submitButton">Удалить</button>
         </form>
     </section>
-    
+</div>
 </body>
 <script>
-
-    let skillCounter = 1;
-
-
-    $('#addSkill').click(()=>{
-        skillCounter++
-       $(`<div>
-            <input class="skillInput" placeholder="Навык ${skillCounter}" type="text" name="skill${skillCounter}" id="skill${skillCounter}" name="whatULearn${skillCounter}" required>
-        </div>`).insertBefore('#addSkill')// $(this).append('<div>123</div>')
-    })
-
-    $('#removeSkill').click(()=>{
-        if(skillCounter>1){
-            $('#skill' + skillCounter).remove()
-            skillCounter--
-        }
-    })
-
-    // $('#addSkill').click();
-
-
-    let reqCounter = 1;
-
-    $('#addReq').click(()=>{
-        reqCounter++
-       $(`<div>
-            <input class="startInput" placeholder="Требование ${reqCounter}" type="text" name="requirement${reqCounter}" id="requirement${reqCounter}" name = "needForStart${reqCounter}" required>
-        </div>`).insertBefore('#addReq')// $(this).append('<div>123</div>')
-    })
-
-    $('#removeReq').click(()=>{
-        if(reqCounter>1){
-            $('#requirement' + reqCounter).remove()
-            reqCounter--
-        }
-    })
-
-
-
-
-
-
-
-
-    let moduleCounter = 0;
-    let lessonCounter = 0;
-
-
-    $('#addModule').click((event)=>{
-        if($('#moduleName').val().length === 0){
-            alert('Заполните название модуля')
-            return false
-        }
-
-        $('#moduleTitle1').text($('#moduleName').val()) 
-
-        moduleCounter+=1
-
-        addModule(moduleCounter)
-                    
-
-
-                    $(`#addLesson${moduleCounter}`).click((event)=>{
-                        let unicNum = event.target.id.match(/\d+/g).join(''); 
-                        $(`<div class="flexModule" id="mod_${unicNum}:lid_${lessonCounter+=1}_flex">
-                            <div>
-                                <div class="flexModuleTitle">
-                                    Название занятия
-                                </div>
-                                <input placeholder="Введение" type="text" required="" name="mod_${unicNum}:lid_${lessonCounter}">
-                            </div>
-
-                            <div> 
-                                <div class="flexModuleTitle">Продолжительность занятия</div>
-                                <input type="number" placeholder="1.30" name="mod_${unicNum}:lid_${lessonCounter}_dur">
-                            </div>
-                        </div>`).insertBefore(`#addLesson${unicNum}`)
-    })              
-
-        $(`#removeModule${moduleCounter}`).click((event)=>{
-            $(`#module${event.target.id.match(/\d+/g).join('')}`).remove()
-        })
-
-        $(`#removeLesson${moduleCounter}`).click((event)=>{ 
-
-            if($(`#removeLesson${moduleCounter}`).prev().prev().hasClass('flexModule')){
-                $(`#removeLesson${moduleCounter}`).prev().prev().remove()
-            }
-        })
-
-        $('#moduleName').val('');
-
-    })
-
-
-    function addModule(moduleCounter){
-       $(`<div class="posBlock moduleBlock" id="module${moduleCounter}">
-                        <div class="moduleName">
-                            ${$('#moduleName').val()}
-                        </div>
-                        <div class="flexModule" id="mod_${moduleCounter}:lid_${lessonCounter+=1}_flex"}">
-                            <div>
-                                <div class="flexModuleTitle">
-                                    Название занятия
-                                </div>
-                                <input placeholder="Введение" name="mod_${moduleCounter}:lid_${lessonCounter}" type="text" required="">
-                            </div>
-
-                            <div> 
-                                <div class="flexModuleTitle">Продолжительность занятия</div>
-                                <input type="number" placeholder="1.30" name="mod_${moduleCounter}:lid_${lessonCounter}_dur" required="">
-                            </div>
-                        </div>
-                        <div class="addModule addSkill" id="addLesson${moduleCounter}">
-                            Добавить занятие
-                        </div>
-                        <div class="addModule addSkill removeSkill" id="removeLesson${moduleCounter}">
-                            Удалить занятие
-                        </div>
-                        <div class="addModule addSkill removeModule" id="removeModule${moduleCounter}">
-                            Удалить модуль
-                        </div>
-                    </div>`).insertBefore('.hiddenBlock')
-    }
-
-
-$('#sendingButton').click((event)=>{
-    event.preventDefault();
-
-    $('#uploadFiles').click();
-    
-    let data = {
-
-        whatULearn: {
-            skills: []
-        },
-
-        needForStart:{
-            skills: []
-        },
-
-        modulesInfo: {
-
-        }
-    }
-
-
-    
-
-    $('#CRUDWithCoursesForm').find($('.mainData')).each((id,element) => {
-        // console.log(element)
-        
-                data[element.name] = element.value
-        
-        
-    });
-
-    $('textarea').each((id,element)=>{
-        data[element.name] = element.value
-    })
-
-    $('.skillInput').each((id,element)=>{
-        data.whatULearn.skills[id] = element.value
-    })
-
-    $('.startInput').each((id,element)=>{
-        data.needForStart.skills[id]  = element.value
-    })
-
-    $('.moduleName').each((id)=>{
-
-        data.modulesInfo[id+1] = []
-
-        // data.modulesInfo[$('.moduleName')[id]] = []
-
-        let inputs = $('.moduleBlock')[id].getElementsByTagName('input')
-
-
-            for(let i =0; i<inputs.length; i++){
-                data.modulesInfo[id+1].push(inputs[i].value)
-
-                // data.modulesInfo[$('.moduleName')[id]].push(inputs[i].value)
-
-            }
-
-
-        })
- 
-
-    // console.log(data)
-
-        console.log(data)
-    // console.log($('#image')[0].files)
-
-    // const formData = new FormData();
-    // formData.append('file', $('#image')[0].files);
-
-    // console.log(formData)
-
-    
-    setTimeout(()=>{
-        fetch('/submitTrending',{
-                method: 'POST',
-                enctype:"multipart/form-data", 
-                headers: { 'Content-Type': 'application/json'},
-                body: JSON.stringify(data)
-                // body: JSON.stringify(formData)
-            })
-    },4000)
-    
-
-   
-})
-
-//moduleWrapper
-    
-
+    <%- include('components/adminComponents/admin.js') %>
 </script>
 </html>

@@ -1,0 +1,127 @@
+.CRUDWithCourses{
+    /* max-width: 800px;
+    margin: 0 auto; */
+    padding: 20px;
+    background-color: black;
+    color: white;
+    /* display: flex;
+    justify-content: center; */
+}
+
+.CRUDWithCourses form{
+    width: 100%;
+}
+
+.posBlock:not(:last-child){
+    margin-bottom: 25px;
+    >div{
+        margin-top: 5px;
+        input,select{
+            width: 100%;
+            box-sizing: border-box;
+            height: 30px;
+        }
+    }
+}
+
+.submitButton{
+    width: 100%;
+    box-sizing: border-box;
+    height: 40px;
+    
+}
+
+.textareaDisc1{
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.addSkill{
+    color: white;
+    width: 100%;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    background-color: grey;
+    cursor: pointer;
+    &:hover{
+        background-color: lightgray;
+        font-weight: bold;
+        color: black;
+    }
+}
+
+h2{
+    text-align: center;
+    margin:2rem 0 .8rem 0;
+}
+
+.moduleTitle{
+    line-height: 1.8;
+}
+
+.addModule{
+    width: 100%;
+}
+
+.flexModule{
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    >div{
+        flex:1
+    }
+}
+
+.addSkill{
+    margin-top: 5px;
+}
+
+.flexModuleTitle{
+    margin-bottom: 3px;
+}
+
+.moduleName{
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+}
+
+.hiddenBlock{
+    display: none;
+}
+
+/*-----------------------------------------------------------------------------------------------------------------------*/
+
+.flexAdmin{
+    display: flex;
+    gap: 1rem;
+}
+
+.mainMenu{
+    flex-grow: 1;
+    color: white;
+    background-color: black;
+    /* padding: 20px; */
+}
+
+.selectAction{
+    box-sizing: border-box;
+    width: 100%;
+    background-color: rgb(57, 57, 76);
+    padding: 20px 0px 20px 10px;
+    border-bottom: 1px solid;
+    user-select: none;
+    transition: .2s;
+    &:hover{
+        background-color: #1d285a;
+    }
+}
+
+.CRUDCoursesAdd{
+    flex-grow: 3;
+}
+
+.CRUDCoursesDelete{
+    flex-grow: 2;
+}
