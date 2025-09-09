@@ -58,12 +58,8 @@
         font-size: 1.2rem;
     }
 
-    .path{
-        margin: 2rem 0;
-    }
-
-    .greyArea{
-        padding-bottom: 3rem;
+    .courseBG{
+        padding: 3rem 10px;
     }
 
     .courseInfoFlex{

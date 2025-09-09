@@ -3,27 +3,14 @@
         Топ категории
     </h2>
     <div class="tCategFlex">
-        <a href="/topics/business" class="tcFlexUnit" style="background-image: url(https://i.pinimg.com/originals/52/65/35/526535ad3a1568ce9888f3e01caa7aa9.jpg);">
-            <div>
-                Бизнес
-            </div>
-        </a>
+        <% for(let i = 0; i< topics.length; i++){ %>
 
-        <a href="/topics/artdesign" class="tcFlexUnit">
-            <div>
-                Арт и дизайн
-            </div>
-        </a>
+            <a href="/topics/<%=topics[i].engCategory%>" class="tcFlexUnit" style="background-image: url('topics/categories/<%= topics[i].engCategory %>/categoryImage.jpg');">
+                <div>
+                    <%=topics[i].categoryName%>
+                </div>
+            </a>
 
-        <a href="/topics/development" class="tcFlexUnit">
-            <div>
-                Разработка (IT)
-            </div>
-        </a>
-        <a href="/topics/marketing" class="tcFlexUnit">
-            <div>
-                Маркетинг
-            </div>
-        </a>
+        <% } %>
     </div>
 </section>

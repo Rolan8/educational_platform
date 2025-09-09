@@ -60,6 +60,7 @@ h1{
 .maxWidth2{
     position: relative;
     z-index: 3;
+    /* margin-top: 3rem; */
 }
 
 .tCategFlex{

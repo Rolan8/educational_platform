@@ -9,8 +9,11 @@ const topicsData = {
         return knex("courseCategories").insert(topic)
     },
     deleteTopic(topic){
-        return knex("courseCategories").where("id",topic).del()
+        return knex("courseCategories").where("engCategory",topic).del()
     },
+    getOneTopic(topic){
+        return knex("courseCategories").where("engCategory",topic)
+    }
 }
 
 module.exports = topicsData

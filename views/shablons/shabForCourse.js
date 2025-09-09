@@ -7,7 +7,7 @@ function shabPage(body){
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Курс</title>
+            <title><%= course[0].preTitle %></title>
             <!-- <link rel="stylesheet" href="/css/header.css"> -->
             <link rel="stylesheet" href="/css/public.css">
             <link rel="stylesheet" href="/css/footer.css">
@@ -28,10 +28,11 @@ function shabPage(body){
                 <section class="greyArea">
                     <%- include('../components/header.ejs')%>
 
+                <div class="courseBG" style="background-image: url('clientFiles/course_<%= course[0].id%>/promoImage.jpg')">
                     <div class="maxWidth2">
                         <div class="path">
                             <a href="/">Домашняя</a> <img src="images/Arrow_right.svg" alt="">
-                            <%= course[0].preTitle %> <img src="images/Arrow_right.svg" alt="">
+                            <a href="/topics/<%= course[0].engTopic %>"><%= course[0].preTitle %></a> <img src="images/Arrow_right.svg" alt="">
                             <span class="grAreaWhiteSpan">${body.title}</span>
                         </div>
                     </div>
@@ -80,6 +81,7 @@ function shabPage(body){
                                 <!-- <button class="grButton2"><span>Поделиться</span> <img src="images/share.svg" alt=""></button>  -->
                                 <div class="ya-share2" data-curtain data-size="l" data-shape="round" data-services="vkontakte,telegram,whatsapp"></div>
                             </div>
+                    </div>
                     </div>
                 </section>
         
@@ -273,15 +275,15 @@ function shabPage(body){
                                 </video>
                             </div>
         
-                            <div class="feedBack">
+                            <!-- <div class="feedBack">
                                 <h2 class="courseH2">
                                     Отзывы
                                 </h2>
-                            </div>
+                            </div> -->
         
                             <div class="moreCourses">
                                 <h2 class="courseH2">
-                                    Больше курсов от <%= course[0].author %>
+                                    Все курсы от «<%= course[0].author %>»
                                 </h2>
                                 
                                 <% /* %>

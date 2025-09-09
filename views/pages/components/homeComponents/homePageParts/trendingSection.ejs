@@ -5,10 +5,19 @@
 
     <ul class="treCo_ul">
         <li class="treCoLi treChosen"><div>Все курсы</div></li>
-        <li class="treCoLi"><div>Бизнес</div></li>
+        <% for(let i = 0; i< topics.length; i++){ %>
+
+            <li class="treCoLi">
+                <div>
+                    <%=topics[i].categoryName%>
+                </div>
+            </li>
+
+        <% } %>
+        <!-- <li class="treCoLi"><div>Бизнес</div></li>
         <li class="treCoLi"><div>Арт и дизайн</div></li>
         <li class="treCoLi"><div>Разработка (IT)</div></li>
-        <li class="treCoLi"><div>Маркетинг</div></li>
+        <li class="treCoLi"><div>Маркетинг</div></li> -->
     </ul>
 
     <%- include('../../cardsSection.ejs')%>

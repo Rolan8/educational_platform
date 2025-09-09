@@ -40,11 +40,15 @@ $('.treCoLi').each((id,item)=>{
         $('.treCo_unit').each((id2,item2)=>{
             $(item2).show()
 
-            if( $('.treCo_unit_absolute')[id2].innerText != $(item).text()){
+            // console.log($('.treCo_unit_absolute')[id2].innerText)
+            // console.log($(item).text())
+
+
+            if($('.treCo_unit_absolute')[id2].innerText != $(item).text().trim()){
                 $(item2).hide()
             }
 
-            else if ($('.treCo_unit_absolute')[id2].innerText == $(item).text()){
+            else if ($('.treCo_unit_absolute')[id2].innerText == $(item).text().trim()){
                 $(item2).show()
             }
         })

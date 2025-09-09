@@ -20,47 +20,111 @@ app.use(fileUpload({}));
 // __dirname = __dirname.replaceAll("\\",'/')
 
 
-console.log(path.join(__dirname, 'public'))
+
 
 app.get('/', async (req, res) => {
   const courses = await db.getCourses();
+  const topics = await topicsData.getTopics();
   res.format({
     html: ()=>{
       res.render('pages/Home.ejs',{
         courses:courses,
+        topics:topics
       })
     }
   })
 })
 
 
+
 app.post('/addCourseCategory', async (req, res) => {
-
-
-  req.body.categoryImage =  '1';
-  await topicsData.addTopic(req.body)
-
-  const topics = await topicsData.getTopics();
-
-  fs.mkdir(`public/topics/categories/topic_${topics[topics.length-1].id}`,
-    (error) => { if (error) console.log(error); else console.log("Папка создана"); })
-
-  
-  req.files.categoryImage.mv(`public/topics/categories/topic_${topics[topics.length-1].id}/` + req.files.categoryImage.name);
-
   // console.log(req.body.categoryName)
   // console.log(req.body.categoryDescribe)
   // console.log(req.files.categoryImage)
+  req.body.categoryImage =  '1';
+  // fs.rename(`public/topics/categories/topic_${topics[topics.length-1].id}/` + req.files.categoryImage.name,`public/topics/categories/topic_${topics[topics.length-1].id}/topicImage`,(err) => {if (err) {console.error('Ошибка при переименовании файла:', err);return;}})
+
+
+  function transliterate(word){
+    var answer = ""
+      , a = {};
+   a["Ё"]="YO";a["Й"]="I";a["Ц"]="TS";a["У"]="U";a["К"]="K";a["Е"]="E";a["Н"]="N";a["Г"]="G";a["Ш"]="SH";a["Щ"]="SCH";a["З"]="Z";a["Х"]="H";a["Ъ"]="'";
+   a["ё"]="yo";a["й"]="i";a["ц"]="ts";a["у"]="u";a["к"]="k";a["е"]="e";a["н"]="n";a["г"]="g";a["ш"]="sh";a["щ"]="sch";a["з"]="z";a["х"]="h";a["ъ"]="'";
+   a["Ф"]="F";a["Ы"]="I";a["В"]="V";a["А"]="A";a["П"]="P";a["Р"]="R";a["О"]="O";a["Л"]="L";a["Д"]="D";a["Ж"]="ZH";a["Э"]="E";
+   a["ф"]="f";a["ы"]="i";a["в"]="v";a["а"]="a";a["п"]="p";a["р"]="r";a["о"]="o";a["л"]="l";a["д"]="d";a["ж"]="zh";a["э"]="e";
+   a["Я"]="Ya";a["Ч"]="CH";a["С"]="S";a["М"]="M";a["И"]="I";a["Т"]="T";a["Ь"]="'";a["Б"]="B";a["Ю"]="YU";
+   a["я"]="ya";a["ч"]="ch";a["с"]="s";a["м"]="m";a["и"]="i";a["т"]="t";a["ь"]="'";a["б"]="b";a["ю"]="yu";
+   for (i in word){
+     if (word.hasOwnProperty(i)) {
+       if (a[word[i]] === undefined){
+         answer += word[i];
+       } else {
+         answer += a[word[i]];
+       }
+     }
+   }
+   return answer;
+  }
+
+
+  let rewriteInEnglish = transliterate(req.body.categoryName).toLocaleLowerCase().replace(/\s+/g,'_').trim();
+
+  req.body.engCategory = rewriteInEnglish
+
+  await topicsData.addTopic(req.body)
+
+  // const topics = await topicsData.getTopics();
+
+
+
+  //topic_${topics[topics.length-1].id}
+
+  fs.mkdir(`public/topics/categories/${rewriteInEnglish}`,
+    (error) => { if (error) console.log(error); else console.log("Папка создана"); })
+    
+  let promise = new Promise((resolve, reject) => {
+  req.files.categoryImage.mv(`public/topics/categories/${rewriteInEnglish}/` + req.files.categoryImage.name);
+  resolve('result')
+  })
+
+  promise.then(()=>{
+    setTimeout(()=>{
+      fs.rename(`public/topics/categories/${rewriteInEnglish}/` + req.files.categoryImage.name,`public/topics/categories/${rewriteInEnglish}/categoryImage${req.files.categoryImage.name.substr(req.files.categoryImage.name.indexOf('.'))}`,(err) => {if (err) {console.error('Ошибка при переименовании файла:', err);return;}})
+    },1000)
+  })
+
+  
+
+  fs.readFile('views/pages/courses/topics/shablons/mainShablon.txt', 'utf8', (err, data) => {  
+    if (err) {  
+    console.error('Error reading file:', err);  
+    return;  
+    }  
+    fs.writeFile(`views/pages/courses/topics/${rewriteInEnglish}.ejs`,data,
+    (error) => { if (error) console.log(error); else console.log("Файл категории создан"); })
+    // console.log('File contents:', data);  
+
+    });  
+
+
+    res.redirect('/admin');
 })
 
 
-  app.get('/topics/:artdesign', async (req, res) => {
-    const courses = await db.getTopicCourses("Арт и дизайн");
+  app.get('/topics/:param', async (req, res) => {
+    const сourses = await db.getTopicCourses(req.params.param);
+    // const сourses = await db.getTopicCourses('art_i_dizain');
+    const topics = await topicsData.getTopics();
+    const theTopic = await topicsData.getOneTopic(req.params.param)
+
+    console.log(theTopic)
+
     res.format({
       html: ()=>{
-        res.render('pages/courses/topics/artAndDesign.ejs',{
-          courses:courses,
-          // dirname:__dirname + '/public/'
+        res.render(`pages/courses/topics/${req.params.param}.ejs`,{
+          courses:сourses,
+          topics: topics,
+          theTopic: theTopic
         })
       }
     })
@@ -69,10 +133,12 @@ app.post('/addCourseCategory', async (req, res) => {
 
 app.get('/admin', async (req,res)=>{
   const courses = await db.getCourses();
+  const topics = await topicsData.getTopics();
   res.format({
     html: ()=>{
       res.render('pages/Admin.ejs',{
-        courses:courses
+        courses:courses,
+        topics: topics
       })
     }
   })
@@ -110,7 +176,7 @@ app.post('/uploadFiles', async (req,res)=>{
         counterFileTypes++
       }
   },1000)})
-  res.end()
+  // res.end()
 })
 
 
@@ -132,9 +198,14 @@ app.post('/submitTrending', async (req,res)=>{
 
 app.get('/course/:id', async (req,res)=>{
   const course = await db.getOneCourseWithId(req.params.id);
+  const courses = await db.getCoursesFromAuthor(course[0].author);
   res.format({
     html: ()=>{
-      res.render(`pages/courses/course_${req.params.id}.ejs`,{course:course})
+      res.render(`pages/courses/course_${req.params.id}.ejs`,
+      {
+        course:course,
+        courses: courses
+      })
       // res.render(`pages/Shab.ejs`,{courses:courses})
     }
   })
@@ -142,7 +213,7 @@ app.get('/course/:id', async (req,res)=>{
 
 app.post('/deleteTrending', async (req,res)=>{
 
-  await db.deleteCourse(req.body.deleteCourse);
+  await db.deleteTopic(req.body.deleteCourse);
 
   fs.unlink(`views/pages/courses/course_${req.body.deleteCourse}.ejs`,function(err){
     if(err) return console.log(err);
@@ -155,6 +226,25 @@ app.post('/deleteTrending', async (req,res)=>{
 })
 
   return res.redirect('/admin')
+})
+
+
+app.post('/deleteTopic', async (req,res)=>{
+
+  await topicsData.deleteTopic(req.body.deleteTopic);
+
+  fs.unlink(`views/pages/courses/topics/${req.body.deleteTopic}.ejs`,function(err){
+    if(err) return console.log(err);
+    console.log('file deleted successfully');
+  })
+
+  fs.rm(`public/topics/categories/${req.body.deleteTopic}`, {recursive: true, force: true,}, function(err){
+    if(err) return console.log(err);
+    console.log('file deleted successfully');
+})
+
+  return res.redirect('/admin');
+  
 })
 
 app.listen(port, () => {

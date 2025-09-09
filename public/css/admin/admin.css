@@ -125,3 +125,7 @@ h2{
 .CRUDCoursesDelete{
     flex-grow: 2;
 }
+
+.deleteBlock{
+    margin-bottom: 50px;
+}

@@ -72,10 +72,14 @@
                     <!-- <input type="text" name="preTitle" id="preTitle" required> -->
 
                     <select name="preTitle" id="preTitle" class="mainData">
-                        <option value="Разработка (IT)">Разработка (IT)</option>
+                        <% for(let i = 0; i< topics.length; i++){ %>
+                            <option value="<%=topics[i].categoryName%>"><%=topics[i].categoryName%></option>
+                            
+                        <% } %>
+                        <!-- <option value="Разработка (IT)">Разработка (IT)</option>
                         <option value="Бизнес">Бизнес</option>
                         <option value="Арт и дизайн">Арт и дизайн</option>
-                        <option value="Маркетинг">Маркетинг</option>
+                        <option value="Маркетинг">Маркетинг</option> -->
                     </select>
                 </div>
                 
@@ -110,13 +114,12 @@
                 </div>
             </div>
 
-            <div class="posBlock">
+            <!-- <div class="posBlock">
                 <label for="authorPhoto">Фотография автора курса</label>
                 <div>
                 <input type="text" name="authorPhoto" id="authorPhoto" class="mainData" required>
-                <!-- <input type="file" name="authorPhoto" id="authorPhoto" accept="image/png, image/gif, image/jpeg" required> -->
                 </div>
-            </div>
+            </div> -->
 
             <!-- <div class="posBlock">
                 <label for="starCount">Рейтинг курса</label>
@@ -243,7 +246,7 @@
 <!-- <hr> -->
 
     <section class="CRUDWithCourses CRUDCoursesDelete">
-        <form action="/deleteTrending" method="post" enctype="multipart/form-data">
+        <form action="/deleteTrending" method="post" enctype="multipart/form-data" class="deleteBlock">
             <div class="posBlock">
                 <label for="starCount">Удалить курс</label>
                 <div>
@@ -258,6 +261,23 @@
             </div>
             <button type="submit" class="submitButton">Удалить</button>
         </form>
+
+            <div class="posBlock">
+                <form action="/deleteTopic" method="post" enctype="multipart/form-data" class="deleteBlock">
+                    <div class="posBlock">
+                        <label for="starCount">Удалить категорию</label>
+                        <div>
+                            <select name="deleteTopic" id="deleteTopic" class="mainData">
+                                <% for(let i = 0; i< topics.length; i++){ %>
+                                    <option value="<%=topics[i].engCategory%>"><%=topics[i].categoryName%></option>
+                                    
+                                <% } %>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="submitButton">Удалить</button>
+                </form>
+            </div>
     </section>
 </div>
 </body>

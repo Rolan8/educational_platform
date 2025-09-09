@@ -6,7 +6,7 @@ const CRUD = {
         return knex("trendCourses").select("*")
     },
     getTopicCourses(select){
-        return knex("trendCourses").select("*").where('preTitle', select);
+        return knex("trendCourses").select("*").where('engTopic', select);
     },
     addCourses(course){
         return knex("trendCourses").insert(course)
@@ -24,6 +24,10 @@ const CRUD = {
 
     getOneCourseWithDisc(param){
         return knex("trendCourses").where("courseDisc", param)
+    },
+
+    getCoursesFromAuthor(param){
+        return knex("trendCourses").where("author", param)
     }
 }
 
