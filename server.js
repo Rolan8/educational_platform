@@ -3,6 +3,7 @@ const app = express()
 const port = 3000
 const db = require('./db/trend_courses')
 const topicsData = require('./db/course_topics')
+const usersData = require('./db/users')
 const path = require('path')
 const fileUpload = require('express-fileupload');
 const shablonCourse = require('./views/shablons/shabForCourse')
@@ -20,8 +21,6 @@ app.use(fileUpload({}));
 // __dirname = __dirname.replaceAll("\\",'/')
 
 
-
-
 app.get('/', async (req, res) => {
   const courses = await db.getCourses();
   const topics = await topicsData.getTopics();
@@ -36,14 +35,9 @@ app.get('/', async (req, res) => {
 })
 
 
-
 app.post('/addCourseCategory', async (req, res) => {
-  // console.log(req.body.categoryName)
-  // console.log(req.body.categoryDescribe)
-  // console.log(req.files.categoryImage)
-  req.body.categoryImage =  '1';
-  // fs.rename(`public/topics/categories/topic_${topics[topics.length-1].id}/` + req.files.categoryImage.name,`public/topics/categories/topic_${topics[topics.length-1].id}/topicImage`,(err) => {if (err) {console.error('Ошибка при переименовании файла:', err);return;}})
 
+  req.body.categoryImage =  '1';
 
   function transliterate(word){
     var answer = ""
@@ -66,18 +60,11 @@ app.post('/addCourseCategory', async (req, res) => {
    return answer;
   }
 
-
   let rewriteInEnglish = transliterate(req.body.categoryName).toLocaleLowerCase().replace(/\s+/g,'_').trim();
 
   req.body.engCategory = rewriteInEnglish
 
   await topicsData.addTopic(req.body)
-
-  // const topics = await topicsData.getTopics();
-
-
-
-  //topic_${topics[topics.length-1].id}
 
   fs.mkdir(`public/topics/categories/${rewriteInEnglish}`,
     (error) => { if (error) console.log(error); else console.log("Папка создана"); })
@@ -111,13 +98,11 @@ app.post('/addCourseCategory', async (req, res) => {
 })
 
 
-  app.get('/topics/:param', async (req, res) => {
+app.get('/topics/:param', async (req, res) => {
     const сourses = await db.getTopicCourses(req.params.param);
     // const сourses = await db.getTopicCourses('art_i_dizain');
     const topics = await topicsData.getTopics();
     const theTopic = await topicsData.getOneTopic(req.params.param)
-
-    console.log(theTopic)
 
     res.format({
       html: ()=>{
@@ -128,7 +113,7 @@ app.post('/addCourseCategory', async (req, res) => {
         })
       }
     })
-  })
+})
 
 
 app.get('/admin', async (req,res)=>{
@@ -179,7 +164,6 @@ app.post('/uploadFiles', async (req,res)=>{
   // res.end()
 })
 
-
 app.post('/submitTrending', async (req,res)=>{
   await db.addCourses(req.body);
   const course = await db.getOneCourseWithDisc(req.body.courseDisc);
@@ -199,12 +183,15 @@ app.post('/submitTrending', async (req,res)=>{
 app.get('/course/:id', async (req,res)=>{
   const course = await db.getOneCourseWithId(req.params.id);
   const courses = await db.getCoursesFromAuthor(course[0].author);
+  const topics = await topicsData.getTopics();
+
   res.format({
     html: ()=>{
       res.render(`pages/courses/course_${req.params.id}.ejs`,
       {
         course:course,
-        courses: courses
+        courses: courses,
+        topics: topics
       })
       // res.render(`pages/Shab.ejs`,{courses:courses})
     }
@@ -245,6 +232,54 @@ app.post('/deleteTopic', async (req,res)=>{
 
   return res.redirect('/admin');
   
+})
+
+
+app.get('/reg-auth', async (req,res)=>{
+  const topics = await topicsData.getTopics();
+  res.format({
+    html: ()=>{
+      res.render('pages/RegAuth.ejs',{topics: topics})
+    }
+  })
+})
+
+app.post('/registration', async (req,res)=>{
+  let users = await usersData.getUsers();
+
+  let response = await fetch(`https://api.2ip.io/email/${req.body.userMail}?token=2ulla7clnav7uok2`)
+  let mailExists = await response.json()
+
+  console.log(mailExists.is_exist)
+
+  if(mailExists.is_exist != true){
+    res.send('Такого адреса электронной почты не существует')
+  }
+  else{
+    let usersFind = users.find(user => user.userMail === req.body.userMail)
+    if(usersFind != undefined){
+      res.send('Такой адрес электронной почты уже зарегистрирован в системе')
+    }
+    else{
+      await usersData.addUser(req.body);
+      res.send('Вы успешно зарегистрировались')
+    }
+  }
+
+
+  // console.log(users)
+  // console.log(req.body)
+  // users.find(req.body)
+})
+
+app.get('/lk', async (req,res)=>{
+  const topics = await topicsData.getTopics();
+  const courses = await db.getCourses();
+  res.format({
+    html: ()=>{
+      res.render('pages/lk.ejs',{topics, courses})
+    }
+  })
 })
 
 app.listen(port, () => {

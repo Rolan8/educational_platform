@@ -11,6 +11,7 @@ header{
     font-weight: 700;
     font-style: normal;
     cursor: pointer;
+    z-index: 1000;
     }
   
   .category img{
@@ -18,7 +19,7 @@ header{
   }
   
   header{
-    padding-block: 30px;
+    padding-block: 25px;
   }
   
   ul{
@@ -27,7 +28,7 @@ header{
     padding: 0;
   }
   
-  header ul{
+  header > ul{
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -86,7 +87,7 @@ header{
     flex-shrink: 0;
   }
 
-  .header_buttons button{
+  .header_buttons a button{
     height: 48px;
     font-family: "Montserrat", sans-serif;
     font-optical-sizing: auto;
@@ -94,7 +95,7 @@ header{
     letter-spacing: .6px;
   }
   
-  .header_buttons button:first-child{
+  .header_buttons a:first-child button{
     width: 111px;
     font-weight: 600;
     font-style: normal;
@@ -109,7 +110,7 @@ header{
     }
   }
   
-  .header_buttons button:last-child{
+  .header_buttons a:last-child button{
     width: 129px;
     background-color: #F72585;
     border-color: #F72585;

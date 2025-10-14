@@ -17,7 +17,7 @@ header{
   }
   
   header{
-    padding-block: 30px;
+    padding-block: 25px;
   }
   
   ul{
@@ -26,7 +26,7 @@ header{
     padding: 0;
   }
   
-  header ul{
+  header>ul{
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -87,7 +87,7 @@ header{
     transition-duration: .2s;
   }
   
-  .header_buttons button:first-child{
+  .header_buttons a:first-child button{
     width: 111px;
     font-weight: 600;
     font-style: normal;
@@ -101,7 +101,7 @@ header{
     }
   }
   
-  .header_buttons button:last-child{
+  .header_buttons a:last-child button{
     width: 129px;
     background-color: #F72585;
     border-color: #F72585;

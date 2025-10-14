@@ -41,3 +41,44 @@ a{
 
 /* @import "./header.css";  */
 
+
+.dropCateg:hover{
+  display: block;
+}
+
+.category{
+  position: relative;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  &:hover .dropCateg{
+    display: block;
+  }
+  .category:hover{
+    display: block;
+  }
+  .dropCateg{
+    display: none;
+    /* height: 0; */
+    min-width: 120%;
+    top: calc(100% + 5px);
+    left: -5px;
+    position: absolute;
+    z-index: 1000;
+  }
+  li{
+    font-weight: normal;
+    font-size: 14px;
+    background-color: #F72585;
+    margin-bottom: 2px;
+    border-top: 1px solid;
+    transition-duration: .3s;
+    color: white;
+    a{
+      display: block;
+      padding: 10px 5px;
+    }
+    &:hover{
+      background-color: #2576f7;
+    }
+  }
+}

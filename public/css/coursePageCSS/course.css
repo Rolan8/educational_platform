@@ -1,6 +1,7 @@
 .greyArea{
     /* background-color: rgb(58, 58, 58); */
-    background-color: #021934;
+    /* background-color: #043062; */
+    background-color: rgb(62,79,86);
     /* background-color: #012247 */
     /* padding-bottom: 5rem; */
     /* padding-inline: 10px; */
@@ -17,7 +18,7 @@ header *{
 
 .path{
     color: #E5E5E5;
-    margin: 0rem 0 2.2rem 0;
+    margin: 2rem 0 2.2rem 0;
     line-height: 2;
     img{
         vertical-align: text-bottom;
@@ -531,17 +532,18 @@ h1{
 .courseBG{
     background-size: cover;
     position: relative;
-    padding: 4rem 1rem;
+    /* padding: 4rem 1rem; */
+    padding: .2rem 1rem 4rem 1rem;
     background-position: center;
     *{  
         position: relative;
-        z-index: 3;
+        /* z-index: 3; */
     }
 }
 
 .courseBG::before{
     content: '';
-    z-index: 2;
+    /* z-index: 2; */
     position: absolute;
     left: 0;
     top: 0;

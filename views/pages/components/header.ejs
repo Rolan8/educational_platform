@@ -2,27 +2,41 @@
     <ul>
         <li>
             <!-- images/Logo.svg" -->
-            <img src= "images/Logo.svg" alt="Not found">
+            <a href="/"><img src= "images/Logo.svg" alt="Not found"></a>
         </li>
         <li class="searchBar">
             <span class="aftersearch">
                 <input type="search" placeholder="Найти курс">
             </span>
         </li>
-        <li class="category ">
+        <li class="category">
             Категории <img src="images/arrow_drop_down.svg" alt="">
+                <ul class="dropCateg">
+                    <% for(let i = 0; i< topics.length; i++){ %>
+                        <li>
+                            <a href="/topics/<%=topics[i].engCategory%>">
+                                <%=topics[i].categoryName%>
+                            </a>
+                        </li>
+                    <% } %>
+                </ul>
         </li>
         <li class="MonSemiBold">
             <a href="/#becomeMentor">Стать учителем</a>
         </li>
         <li class="header_buttons">
-            <button>
-                Войти
-            </button>
-
-            <button>
-                Регистрация
-            </button>
+            <a href="/reg-auth">
+                <button>
+                    Вход
+                </button>
+            </a>
+            
+            <a href="/reg-auth">
+                <button>
+                    Регистрация
+                </button>
+            </a>
+            
         </li>
     </ul>
 </header>
