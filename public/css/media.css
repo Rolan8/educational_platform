@@ -78,9 +78,19 @@
 
 @media(width < 620px){
 
+    .materialsInfoTitle {
+        .matDiscount {
+            font-size: 12px;
+        }
+    }
+
     .footSubMright{
         display: block;
         margin-bottom: 1rem;
+    }
+
+    .matDiscount{
+        font-size: 20px;
     }
 
     .footSubUnit1{
@@ -297,6 +307,10 @@
 
     .mentorStatInfo{
         font-size: 12px;
+    }
+
+    .mainBg{
+        padding: 1.5rem 1rem;
     }
 }
 

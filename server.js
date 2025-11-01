@@ -10,6 +10,8 @@ const shablonCourse = require('./views/shablons/shabForCourse')
 const fs = require('fs'); 
 const bodyParser = require('body-parser');
 
+const nodemailer = require('nodemailer');
+
 app.use(bodyParser.urlencoded({ extended: true}));
 app.use(bodyParser.json());
 app.set('view engine', 'ejs')
@@ -17,7 +19,7 @@ app.set('view engine', 'ejs')
 app.use(express.static(path.join(__dirname, '/public')))
 app.use(fileUpload({}));
 
-
+// console.log(Math.round(Math.random(10)*100))
 // __dirname = __dirname.replaceAll("\\",'/')
 
 
@@ -247,30 +249,60 @@ app.get('/reg-auth', async (req,res)=>{
 app.post('/registration', async (req,res)=>{
   let users = await usersData.getUsers();
 
-  let response = await fetch(`https://api.2ip.io/email/${req.body.userMail}?token=2ulla7clnav7uok2`)
-  let mailExists = await response.json()
+  try{
+    let response = await fetch(`https://api.2ip.io/email/${req.body.userMail}?token=2ulla7clnav7uok2`)
+    let mailExists = await response.json()
 
-  console.log(mailExists.is_exist)
-
-  if(mailExists.is_exist != true){
-    res.send('Такого адреса электронной почты не существует')
+    if(mailExists.is_exist != true){
+      res.send('Такого адреса электронной почты не существует')
+    }
   }
-  else{
+  catch(error){
+    console.log(error)
+  }
+
     let usersFind = users.find(user => user.userMail === req.body.userMail)
+    
     if(usersFind != undefined){
       res.send('Такой адрес электронной почты уже зарегистрирован в системе')
     }
     else{
-      await usersData.addUser(req.body);
+      const transporter = nodemailer.createTransport({
+        host: 'smtp.yandex.ru',
+        port: 465,
+        secure: true, // использовать SSL
+        // pool: true,
+        auth: {
+          user: 'RolanS8',
+          pass: 'ypunkgwshoxiufao' // или пароль приложения
+        }
+      });
+
+      let authCode = Math.round(Math.random(10)*100)
+
+        // Настройки письма
+      const mailOptions = {
+        from: '"RolanS8@yandex.ru"',
+        to: req.body.userMail,
+        subject: 'Одноразовое письмо с кодом для подтверждение регистрации на платформе Zong',
+        text: `Введите этот код для подтверждения регистрации ${authCode}`
+      };
+  
+      // Отправляем письмо
+      transporter.sendMail(mailOptions, (error, info) => {
+        if (error) {
+          console.log('Ошибка отправки:', error);
+        } else {
+          console.log('Письмо отправлено:', info.messageId);
+        }
+      });
+
+
+      // await usersData.addUser(req.body);
       res.send('Вы успешно зарегистрировались')
     }
   }
-
-
-  // console.log(users)
-  // console.log(req.body)
-  // users.find(req.body)
-})
+)
 
 app.get('/lk', async (req,res)=>{
   const topics = await topicsData.getTopics();
