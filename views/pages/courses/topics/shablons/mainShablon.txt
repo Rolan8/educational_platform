@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= theTopic[0].categoryName %></title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/homePageCSS/trendingSection.css">
+    <link rel="stylesheet" href="/css/homePageCSS/topCategSection.css">
+    <link rel="stylesheet" href="/css/footer.css">
+
+    <link rel="stylesheet" href="/css/courseTopicCSS/topic.css">
+    <link rel="stylesheet" href="/css/media.css">
+
+    <script
+          src="https://code.jquery.com/jquery-3.7.1.min.js"
+          integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+          crossorigin="anonymous">
+    </script>
+
+</head>
+<body>
+    <%- include('../../components/header.ejs')%>
+
+    <div class="container">
+        <!-- <div class="maxWidth2"> -->
+            <!-- Переименование изображений -->
+            <!-- <div class="mainBg" style="background-image: url('https://ucare.timepad.ru/975a2ae1-dbc8-4b96-bf94-4948b558515a/poster_event_704942.jpg')"> -->
+                <div class="mainBg" style="background-image: url('categories/<%= theTopic[0].engCategory %>/categoryImage.jpg')">
+                <div class="maxWidth2">
+                    <div class="path">
+                        <a href="/">Домашняя</a> <img src="images/arrows/Arrow_right.svg" alt="">
+                        <span class="grAreaWhiteSpan"><%= theTopic[0].categoryName %></span>
+                    </div>
+
+                    <h1>
+                        <%= theTopic[0].categoryName %>
+                    </h1>
+                    <div><b>Здесь вы найдете все курсы данной категории.</b></div>
+                    <p class="categoryDiscript">
+                        <%= theTopic[0].categoryDescribe %>
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="maxWidth2">
+
+            <div class="categoryBlock">
+                <h2>
+                    Курсы по теме «<%= theTopic[0].categoryName %>»
+                </h2>
+
+                    <%- include('../../components/cardsSection.ejs')%>
+            </div>
+
+            <section class="allCategories">
+                <h2 class="tCategH2">
+                    Другие категории
+                </h2>
+                <div class="tCategFlex">
+                    
+
+                    <% for(let i = 0; i< topics.length; i++){ %>
+
+                        <a href="/topics/<%=topics[i].engCategory%>" class="tcFlexUnit" style="background-image: url('categories/<%= topics[i].engCategory %>/categoryImage.jpg')">
+                            <div>
+                                <%=topics[i].categoryName%>
+                            </div>
+                        </a>
+    
+                    <% } %>
+            
+                    <!-- <a href="/artdesign" class="tcFlexUnit">
+                        <div>
+                            Арт и дизайн
+                        </div>
+                    </a> -->
+            
+                    <!-- <a href="/topics/development" class="tcFlexUnit">
+                        <div>
+                            Разработка (IT)
+                        </div>
+                    </a>
+                    <a href="/topics/marketing" class="tcFlexUnit">
+                        <div>
+                            Маркетинг
+                        </div>
+                    </a>
+                    <a href="/topics/videography" class="tcFlexUnit">
+                        <div>
+                            Видео монтаж
+                        </div>
+                    </a>
+                    <a href="/topics/photography" class="tcFlexUnit">
+                        <div>
+                            Фотография
+                        </div>
+                    </a> -->
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <%- include('../../components/footer.ejs')%>
+</body>
+
+<script>
+
+if(document.querySelector('.treCo_cards').innerText.replace(/\s+/g,'').trim() == ''){
+    // $('.categoryBlock').hide()
+    $('.treCo_cards').html('<h3>В данной категории пока нет курсов</h3>')
+}
+    // alert($('img')[0].src)
+    // $('img')[0].src = "../" + $('img')[0].src
+
+    // $('.treCo_unit_img').each(elem => {
+    //     $(elem).children('img').src = "../"+$(elem).children('img').src
+    // });
+</script>
+</html>

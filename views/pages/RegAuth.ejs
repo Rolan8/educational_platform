@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- Coding by CodingNepal | www.codingnepalweb.com-->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title> Форма входа/регистрации </title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/regAuthPage/style.css">
+    <!-- Fontawesome CDN Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+<body>
+    <%- include('components/header.ejs')%>
+    <div class="postBody">
+        <div class="container">
+    <input type="checkbox" id="flip">
+    <div class="cover">
+      <div class="front">
+        <img src="images/zakompom.jpg" alt="">
+        <div class="text">
+          <span class="text-1">Обретите новые знания <br> и навыки</span>
+          <span class="text-2">Станьте лучшей версией себя </span>
+        </div>
+      </div>
+      <div class="back">
+        <img class="backImg" src="images/reg.jpg" alt="">
+        <div class="text">
+          <span class="text-1">Большое количество <br> курсов</span>
+          <span class="text-2">Проверенные преподаватели</span>
+        </div>
+      </div>
+    </div>
+    <div class="forms">
+        <div class="form-content">
+          <div class="login-form">
+            <div class="title">Вход</div>
+          <form action="/" method="POST" enctype="multipart/form-data">
+            <div class="input-boxes">
+              <div class="input-box">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="userMail" placeholder="Введите вашу электронную почту" required>
+              </div>
+              <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="userPassword" placeholder="Введите ваш пароль" required>
+              </div>
+              <div class="text"><a href="#">Забыли пароль?</a></div>
+              <div class="button input-box">
+                <input type="submit" value="Войти">
+              </div>
+              <div class="text sign-up-text">Нет аккаунта? <label for="flip">Зарегистрироваться</label></div>
+            </div>
+        </form>
+      </div>
+        <div class="signup-form">
+          <div class="title">Регистрация</div>
+        <form action="/registration" method="POST" enctype="multipart/form-data">
+            <div class="input-boxes">
+              <div class="input-box">
+                <i class="fas fa-user"></i>
+                <input type="text" name="userName" placeholder="Введите ваше имя" required>
+              </div>
+              <div class="input-box">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="userMail" placeholder="Введите вашу электронную почту" required>
+              </div>
+              <div class="input-box">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" name="userPassword" placeholder="Придумайте пароль" oninput="confirmPass()" required>
+              </div>
+              <div class="input-box" style="position: relative;">
+                <div class="passWarning" title="Пароли не совпадают">
+                  !
+                </div>
+                <i class="fas fa-lock"></i>
+                <input type="password" id="confirmPassword" placeholder="Повторите пароль" oninput="confirmPass()" required>
+              </div>
+              <div class="button input-box">
+                <input type="submit" value="Зарегистрироваться" id="RegistrationButton">
+              </div>
+              <div class="text sign-up-text">У вас уже есть аккаунт? <label for="flip">Войти</label></div>
+            </div>
+      </form>
+    </div>
+    </div>
+    </div>
+        </div>
+    </div>
+    <%- include('components/footer.ejs')%>
+</body>
+
+<script>
+
+
+
+
+  function confirmPass(e){
+    let passWarning = document.querySelector('.passWarning');
+    let RegistrationButton = document.querySelector('#RegistrationButton');
+    let confirmPassword = document.querySelector('#confirmPassword').value
+    let password = document.querySelector('#password').value
+
+    if(confirmPassword != password){
+      passWarning.style.display = 'block';
+      passWarning.style.backgroundColor = 'red';
+      passWarning.title = 'Пароли не совпадают';
+      RegistrationButton.setAttribute('disabled','')
+    }
+    else if (confirmPassword == '' && password == ''){
+      passWarning.style.display = 'none';
+      RegistrationButton.removeAttribute('disabled','')
+    }
+    else{
+      passWarning.style.backgroundColor = 'green';
+      passWarning.title = 'Пароли совпадают';
+      RegistrationButton.removeAttribute('disabled','')
+    }
+  }
+</script>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Coding by CodingNepal | www.codingnepalweb.com-->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title> Форма входа/регистрации </title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/homePageCSS/trendingSection.css">
+    <link rel="stylesheet" href="/css/lkPageCSS/lk.css">
+    <link rel="stylesheet" href="/css/media.css">
+    <!-- Fontawesome CDN Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+<body>
+    <%- include('components/header.ejs')%>
+
+    <main>
+        <div class="userInfo">
+            <img src="https://i.pinimg.com/originals/bf/d5/45/bfd545fbe208315eb52524a2bc274989.jpg" alt="">
+            <div class="userText">
+                <div class="userName">
+                    Romadhona Syarifuddin
+                </div>
+                <div class="userDisc">
+                    Full Stack Web Designer
+                </div>
+            </div>
+        </div>
+
+        <div class="userCourses">
+            <div class="userSortLine">
+                <button class="userSortLineSelected">
+                    Мои курсы
+                </button>
+
+                <button>
+                    Желаемое
+                </button>
+
+                <button>
+                    Сертификаты
+                </button>
+            </div>  
+
+            <%- include('components/cardsSection.ejs')%>
+        </div>
+    </main>
+
+    <%- include('components/footer.ejs')%>
+
+</body>
+</html>
