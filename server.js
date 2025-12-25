@@ -248,11 +248,9 @@ app.get('/reg-auth', async (req,res)=>{
 
 app.post('/registration', async (req,res)=>{
   let users = await usersData.getUsers();
-
   try{
     let response = await fetch(`https://api.2ip.io/email/${req.body.userMail}?token=2ulla7clnav7uok2`)
     let mailExists = await response.json()
-
     if(mailExists.is_exist != true){
       res.send('Такого адреса электронной почты не существует')
     }
@@ -260,9 +258,7 @@ app.post('/registration', async (req,res)=>{
   catch(error){
     console.log(error)
   }
-
     let usersFind = users.find(user => user.userMail === req.body.userMail)
-    
     if(usersFind != undefined){
       res.send('Такой адрес электронной почты уже зарегистрирован в системе')
     }
@@ -278,8 +274,9 @@ app.post('/registration', async (req,res)=>{
         }
       });
 
-      let authCode = Math.round(Math.random(10)*100)
+      //RolanS8@yandex.ru
 
+      let authCode = Math.round(Math.random(10)*100) +''+Math.round(Math.random(10)*100)
         // Настройки письма
       const mailOptions = {
         from: '"RolanS8@yandex.ru"',
@@ -298,8 +295,25 @@ app.post('/registration', async (req,res)=>{
       });
 
 
-      // await usersData.addUser(req.body);
-      res.send('Вы успешно зарегистрировались')
+    // const topics = await topicsData.getTopics();
+    // res.format({
+    //   html: ()=>{
+    //     res.render('pages/RegAuth.ejs',{topics: topics})
+    //   }
+    // })
+
+      await usersData.addUser(req.body);
+      // await usersData.getOneUser(req.body);
+      // res.send('Вы успешно зарегистрировались')
+      // res.redirect(`/lk?email=${req.body.userMail}`)
+
+      const topics = await topicsData.getTopics();
+      const courses = await db.getCourses();
+      res.format({
+        html:()=>{
+          res.render('pages/lk.ejs',{user:req.body, topics, courses})
+        }
+      })
     }
   }
 )
