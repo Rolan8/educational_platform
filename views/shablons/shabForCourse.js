@@ -26,9 +26,10 @@ function shabPage(body){
         
         <body>
                 <section class="greyArea">
-                    <%- include('../components/header.ejs')%>
+                    
 
                 <div class="courseBG" style="background-image: url('clientFiles/course_<%= course[0].id%>/promoImage.jpg')">
+                    <%- include('../components/header.ejs')%>
                     <div class="maxWidth2">
                         <div class="path">
                             <a href="/">Домашняя</a> <img src="images/Arrow_right.svg" alt="">

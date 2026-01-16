@@ -8,6 +8,11 @@
     justify-content: center; */
 }
 
+h1{
+    text-align: center;
+    margin-top: 0px;
+}
+
 .CRUDWithCourses form{
     width: 100%;
 }
@@ -93,19 +98,22 @@ h2{
 
 /*-----------------------------------------------------------------------------------------------------------------------*/
 
-.flexAdmin{
-    display: flex;
-    gap: 1rem;
-}
 
 .mainMenu{
-    flex-grow: 1;
+    display: flex;
     color: white;
-    background-color: black;
+    margin-bottom: .4rem;
+    /* background-color: black; */
     /* padding: 20px; */
 }
 
+.flexAdmin{
+    display: flex;
+    gap: .5rem;
+}
+
 .selectAction{
+    text-align: center;
     box-sizing: border-box;
     width: 100%;
     background-color: rgb(57, 57, 76);
@@ -113,18 +121,34 @@ h2{
     border-bottom: 1px solid;
     user-select: none;
     transition: .2s;
+    &:not(:last-child){
+        border-right: 7px solid white;
+    }
+    
     &:hover{
         background-color: #1d285a;
     }
 }
 
-.CRUDCoursesAdd{
-    flex-grow: 3;
+.selected{
+    background-color: #1d285a;
+}
+
+.CRUDCourseAdd{
+    flex-grow: 4;
+    order: 2;
+}
+
+.CRUDCategAdd{
+    flex-grow: 1;
+    order: 1;
 }
 
 .CRUDCoursesDelete{
-    flex-grow: 2;
+    flex-grow: 0;
+    order: 3;
 }
+
 
 .deleteBlock{
     margin-bottom: 50px;

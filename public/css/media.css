@@ -1,4 +1,8 @@
 @media(width < 1211px){
+    .theNew{
+        column-gap: 1.2rem;
+    }
+
     .amazing{
         justify-content: space-around;
     }
@@ -74,9 +78,198 @@
     /* .courseH2{
         
     } */
+
+    .theNew{
+        flex-direction: column;
+    }
+
+    .theNewText {
+        button{
+            margin-top: 1rem;
+        }
+    }
 }
 
 @media(width < 620px){
+
+    .newsBG{
+        padding-bottom:1rem ;
+    }
+
+    .theNewText {
+        h2 {
+            font-size: 2rem;
+        }
+        p{
+            font-size: 1rem;
+        }
+    }
+
+    .blogPrevFlex{
+        row-gap: 2rem
+    }
+
+    .blogPrevP, .blogPrevSubInfo{
+        margin-top: .7rem;
+        margin-bottom: .7rem;
+    }
+
+    .blogPrevUnit{
+        flex-basis: 100%;
+        padding: 0;
+    }
+
+    .partFlex{
+        row-gap: 1rem;
+    }
+
+    .partH2, .blogPrevH2 {
+        font-size: 38px;
+        margin-bottom: 1.5rem;
+    }
+
+    .becMentorButton{
+        width: 100%;
+    }
+
+    .becMentorText p{
+        font-size: 15px;
+    }
+
+    .revArrowFlex{
+        gap:80%
+    }
+
+    .reviews{
+        padding: 0;
+    }
+
+    .revFlex{
+        padding: 0;
+        gap: 1rem;
+    }
+
+    .revTextP{
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .revTextBlack{
+        margin-top: 1rem;
+    }
+
+    .numCount{
+        font-size: 1.5rem;
+    }
+
+    .typeOfCount{
+        font-size: 1.2rem;
+    }
+
+    .becMentorButton{
+        margin-top: 1.5rem;
+    }
+
+    .numbers{
+        padding: 0;
+    }
+
+    .maxWidth{
+        margin: 0 .3rem 3rem .3rem;
+    }
+    
+    .tcFlexUnit{
+        flex-basis: 100%;
+    }
+
+    .tCategH2{
+        font-size: 38px;
+    }
+
+    .trendingCourses{
+        margin-bottom: 3rem;
+    }
+
+    .treCo_unit_button{
+        width: 100%;
+        padding: 1.2rem 0;
+        margin-top: 2rem;
+    }
+
+    .treCo_unit{
+        flex-basis: 100%;
+        border: 2px solid grey;
+        padding: 10px;
+        background-color: rgb(247, 219, 219);
+        /* color: white; */
+    }
+
+    .treCo_cards{
+        row-gap: 1.4rem;
+    }
+
+    .treCo_h2{
+        font-size: 38px;
+    }
+
+    .treCo_ul{
+        margin: 1.4rem 0 1.3rem 0;
+        justify-content: space-around;
+    }
+
+    .amazing_left, .amazing_right{
+        flex-basis: 96%;
+    }
+
+    .al_image_wrapper{
+        font-size: 14px;
+    }
+
+    .al_search input{
+        padding-left: 10px;
+        font-size: 1rem;
+    }
+
+    .al_search button{
+        right: 10px;
+        height: 48px;
+        width: 100px;
+    }
+
+    .category{
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+    }
+
+    .header_buttons a:last-child button {
+        margin: 0;
+    }
+
+    header>ul{
+        column-gap: 2px;
+    }
+
+    .al_search{
+        margin: 1rem 0 1.3rem 0;
+        height: 60px
+    }
+
+    .al_p{
+        margin: .9rem 0 1rem 0;
+    }
+
+    h1{
+        font-size: 38px;
+        margin-top: 0;
+        line-height: 1.2;
+    }
+
+    .amazing{
+        padding-top: 2.5rem;
+        padding-bottom: 3rem;
+        margin-bottom: 2rem;
+        row-gap: 1.6rem;
+    }
 
     .materialsInfoTitle {
         .matDiscount {
@@ -157,7 +350,7 @@
     }
 
     header{
-        padding-block: 1.5rem;
+        padding-block: 1rem;
     }
 
     .courseH2,.moduleH2{
@@ -346,10 +539,6 @@
             font-size: 15px;
 
         }
-    }
-
-    .treCo_unit{
-        padding: 0;
     }
 
     .grAreaWhiteSpan {

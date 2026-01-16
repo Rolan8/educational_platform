@@ -5,7 +5,7 @@
     <div class="tCategFlex">
         <% for(let i = 0; i< topics.length; i++){ %>
 
-            <a href="/topics/<%=topics[i].engCategory%>" class="tcFlexUnit" style="background-image: url('topics/categories/<%= topics[i].engCategory %>/categoryImage.jpg');">
+            <a href="/topics/<%=topics[i].engCategory%>" class="tcFlexUnit" style="background-image: url('topics/categories/<%= topics[i].engCategory %>/<%= topics[i].categoryImage%>');">
                 <div>
                     <%=topics[i].categoryName%>
                 </div>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Coding by CodingNepal | www.codingnepalweb.com-->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <title> Форма входа/регистрации </title>
+    <link rel="stylesheet" href="/css/public.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/coursePageCSS/header.css">
+    <link rel="stylesheet" href="/css/newsPageCSS/news.css">
+    <!-- Fontawesome CDN Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="/css/media.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   </head>
+
+   <body>
+    <div class="newsBG" style="background-image: url('https://img.freepik.com/premium-photo/creative-hitech-news-hologram-blurry-blue-background-television-digital-communication-concept-3d-rendering_670147-56935.jpg?semt=ais_hybrid&w=740')">
+    <%- include('components/header.ejs')%>
+
+    <div class="maxWidth2">
+        <div class="path">
+            <a href="/">Домашняя</a> <img src="images/Arrow_right.svg" alt="">
+            <a href="/news" style="color: white">Новости</a>
+        </div>
+
+        <h1>
+            Последние новости
+        </h1>
+    </div>
+
+    </div>
+        <main>
+            <% for(let i=news.length-1; i>=0; i--){ %>
+                <div class="theNew">
+                    <div class="theNewIMGContainer">
+                        <img src="../news/images/newsImages/newsImage_<%=news[i].id%>.jpeg" onerror="this.src = '../news/images/newsImages/newsImage_<%=news[i].id%>.png'">
+                    </div>
+                    <div class="theNewText">
+                        <h2>
+                            <%=news[i].newsTitle%>
+                        </h2>
+                        <div class="date"><%=news[i].newsDate%></div>
+                        <p>
+                            <%=news[i].newsDescribe%>
+                        </p>
+                        <button>
+                            Читать дальше
+                        </button>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- <div class="theNew">
+                <div class="theNewIMGContainer">
+                    <img src="https://avatars.mds.yandex.net/get-mpic/10255013/2a00000196bd7bbb3a41911c3db5b2829ac5/orig" alt="">
+                </div>
+                <div class="theNewText">
+                    <h2>
+                        How to experience powerful education free of charge
+                    </h2>
+                    <div class="date">3 May 2021</div>
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla urna dolor quis enim, convallis vitae maecenas. Orci, erat enim adipiscing mattis elit nunc, sed facilisis. Enim, dui, diam sit at. Urna, sit sit eget placerat eget hendrerit consequat. Risus, cursus nibh aliquet facilisis laoreet sagittis quis. Aliquam amet, vel aliquam cursus aliquet pellentesque aenean. Sit vestibulum malesuada eget pharetra. Risus consequat bibendum dictum placerat convallis donec malesuada in porttitor. Sag
+                    </p>
+                    <button>
+                        Читать дальше
+                    </button>
+                </div>
+            </div> -->
+        </main>
+    <%- include('components/footer.ejs')%>
+   </body>

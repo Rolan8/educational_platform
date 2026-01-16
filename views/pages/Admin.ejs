@@ -16,19 +16,29 @@
         <%= item.id%>
     <% })%> -->
     <!-- id="CRUDWithCourses" class="CRUDWithCourses" -->
+
+    <header class="mainMenu">
+        <div class="selectAction selected" id="flexAdmin">
+            Добавить или удалить курс/категорию
+        </div>
+        <div class="selectAction" id="editCourse">
+            Редактировать курс
+        </div>
+        <div class="selectAction" id="editCateg">
+            Редактировать категорию
+        </div>
+        <div class="selectAction" id="addNews">
+            Добавить новость
+        </div>
+
+    </header>
+
 <div class="flexAdmin">
-
-    <section class="mainMenu">
-        <div class="selectAction">
+    <section id="CRUDWithCourses" class="CRUDWithCourses CRUDCourseAdd">
+        <h1>
             Добавить курс
-        </div>
-        <div class="selectAction">
-            Добавить категорию
-        </div>
-    </section>
-
-    <section id="CRUDWithCourses" class="CRUDWithCourses CRUDCoursesAdd">
-        <h2 style="margin-top: 0;">Медиа-файлы курса</h2>
+        </h1>
+        <!-- <h2 style="margin-top: 0;">Медиа-файлы курса</h2> -->
         <form action="/uploadFiles" method="post" enctype="multipart/form-data" class="posBlock">
             <div class="posBlock">
                 <label for="promoImage">Изображение курса</label>
@@ -56,7 +66,8 @@
         </form>
 
         <form action="/submitTrending" method="post" id="CRUDWithCoursesForm" enctype="multipart/form-data">
-            <h2>Описание курса</h2>
+            <!-- <h2>Описание курса</h2> -->
+
             <div class="posBlock">
                 <label for="profDescribe">Описание профессии</label>
                 <div>
@@ -217,7 +228,10 @@
         </form>
     </section>
 
-    <section id="CRUDWithCategs" class="CRUDWithCourses CRUDCoursesAdd">
+    <section id="CRUDWithCategs" class="CRUDWithCourses CRUDCategAdd">
+        <h1>
+            Добавить категорию
+        </h1>
         <form action="/addCourseCategory" method="post" id="CRUDWithCategoriesForm" enctype="multipart/form-data">
             <div class="posBlock">
                 <label for="categoryImage">Изображение категории</label>
@@ -246,6 +260,9 @@
 <!-- <hr> -->
 
     <section class="CRUDWithCourses CRUDCoursesDelete">
+        <h1>
+            Удалить курс/категорию
+        </h1>
         <form action="/deleteTrending" method="post" enctype="multipart/form-data" class="deleteBlock">
             <div class="posBlock">
                 <label for="starCount">Удалить курс</label>
@@ -280,6 +297,53 @@
             </div>
     </section>
 </div>
+
+<div class="editCourse" style="display: none;">
+    Редактировать курс
+</div>
+
+<div class="editCateg" style="display: none;">
+    Редактировать категорию
+</div>
+
+<div class="addNews" style="display: none;">
+    <section id="CRUDWithNews" class="CRUDWithCourses CRUDCategAdd">
+        <h1>
+            Добавить новость
+        </h1>
+        <form action="/addNews" method="post" id="CRUDWithNewsForm" enctype="multipart/form-data">
+            <div class="posBlock">
+                <label for="newsImage">Изображение новости</label>
+                <div>
+                    <input type="file" name="newsImage" id="newsImage" accept="image/png, image/jpeg" required>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="newsName">Заголовок новости</label>
+                <div>
+                     <input type="text" name="newsTitle" id="newsTitle" required>
+                </div>
+            </div>
+            <div class="posBlock">
+                <label for="newsDescribe">Описание новости</label>
+                <div>
+                    <textarea name="newsDescribe" id="newsDiscribe" style="width: 100%; box-sizing: border-box;" rows="10" required></textarea>
+                </div>
+            </div>
+
+            <div class="posBlock">
+                <label for="newsDate">Дата публикации</label>
+                <div>
+                    <input type="date" id="newsDate" name="newsDate">
+                </div>
+            </div>
+
+            <button type="submit" id="sendNews" class="submitButton">Добавить новость</button>
+        </form>
+    </section>
+</div>
+
 </body>
 <script>
     <%- include('components/adminComponents/admin.js') %>

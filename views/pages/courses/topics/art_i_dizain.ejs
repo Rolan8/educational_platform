@@ -27,7 +27,7 @@
         <!-- <div class="maxWidth2"> -->
             <!-- Переименование изображений -->
             <!-- <div class="mainBg" style="background-image: url('https://ucare.timepad.ru/975a2ae1-dbc8-4b96-bf94-4948b558515a/poster_event_704942.jpg')"> -->
-                <div class="mainBg" style="background-image: url('categories/<%= theTopic[0].engCategory %>/categoryImage.jpg')">
+                <div class="mainBg" style="background-image: url('categories/<%= theTopic[0].engCategory %>/<%=theTopic[0].categoryImage%>')">
                 <div class="maxWidth2">
                     <div class="path">
                         <a href="/">Домашняя</a> <img src="images/arrows/Arrow_right.svg" alt="">
@@ -64,40 +64,13 @@
 
                     <% for(let i = 0; i< topics.length; i++){ %>
 
-                        <a href="/topics/<%=topics[i].engCategory%>" class="tcFlexUnit" style="background-image: url('categories/<%= topics[i].engCategory %>/categoryImage.jpg')">
+                        <a href="/topics/<%=topics[i].engCategory%>" class="tcFlexUnit" style="background-image: url('categories/<%= topics[i].engCategory %>/<%= topics[i].categoryImage %>')">
                             <div>
                                 <%=topics[i].categoryName%>
                             </div>
                         </a>
     
                     <% } %>
-            
-                    <!-- <a href="/artdesign" class="tcFlexUnit">
-                        <div>
-                            Арт и дизайн
-                        </div>
-                    </a> -->
-            
-                    <a href="/topics/development" class="tcFlexUnit">
-                        <div>
-                            Разработка (IT)
-                        </div>
-                    </a>
-                    <a href="/topics/marketing" class="tcFlexUnit">
-                        <div>
-                            Маркетинг
-                        </div>
-                    </a>
-                    <a href="/topics/videography" class="tcFlexUnit">
-                        <div>
-                            Видео монтаж
-                        </div>
-                    </a>
-                    <a href="/topics/photography" class="tcFlexUnit">
-                        <div>
-                            Фотография
-                        </div>
-                    </a>
                 </div>
             </section>
         </div>
@@ -109,14 +82,7 @@
 <script>
 
 if(document.querySelector('.treCo_cards').innerText.replace(/\s+/g,'').trim() == ''){
-    // $('.categoryBlock').hide()
     $('.treCo_cards').html('<h3>В данной категории пока нет курсов</h3>')
 }
-    // alert($('img')[0].src)
-    // $('img')[0].src = "../" + $('img')[0].src
-
-    // $('.treCo_unit_img').each(elem => {
-    //     $(elem).children('img').src = "../"+$(elem).children('img').src
-    // });
 </script>
 </html>
