@@ -329,19 +329,35 @@ app.get('/news', async (req,res)=>{
 
 app.post('/addNews', async (req,res)=>{
 
-  console.log(req.body)
-
   req.body.newsDate =  req.body.newsDate.split('-').reverse().join('.')
 
   await newsData.addNews(req.body)
 
   const news = await newsData.getNews()
 
-  console.log(news[news.length-1].id)
-
   req.files.newsImage.mv(`public/news/images/newsImages/newsImage_${news[news.length-1].id}.${req.files.newsImage.name.replace(/^.+\./, '')}`);
 
+  fs.readFile('views/pages/news/shablons/newsShablon.ejs', 'utf8', (err, data) => {  
+    if (err) {console.error('Error reading file:', err); return;}
+
+  fs.writeFile(`views/pages/news/news_${news[news.length-1].id}.ejs`,data,
+    (error) => { if (error) console.log(error); else console.log("Файл категории создан"); })
+    });  
+
 })
+
+// app.get('/news/:id', async (req,res)=>{
+//   res.format({
+//     html: ()=>{
+//       res.render(`pages/courses/course_${req.params.id}.ejs`,
+//       {
+//         course:course,
+//         courses: courses,
+//         topics: topics
+//       })
+//     }
+//   })
+// })
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
